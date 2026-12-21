@@ -290,7 +290,7 @@ function renderMenu() {
       </div>
       <div class="menu-row-price">${item.price}</div>
       <div class="menu-row-action">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="openModal('order', '${item.name.replace(/'/g, "\\'")}')">Commander</button>
+        <button type="button" class="btn btn-outline-red btn-sm" onclick="openModal('order', '${item.name.replace(/'/g, "\\'")}')">Commander</button>
       </div>
     </article>
   `).join('') + '<p class="menu-empty hidden" id="menuEmpty">Aucun plat ne correspond à ces filtres.</p>';
