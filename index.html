@@ -4,14 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OBÉLIX — Fast-Food & Centre de Gaming</title>
-  <meta name="description" content="OBÉLIX : burgers, tacos et sessions gaming. Réservez votre console et dévorez." />
+  <title>OBÉLIX — Fast-Food & Salle de Jeux à Lomé</title>
+  <meta name="description"
+    content="OBÉLIX à Lomé (Deux Lions) : burgers, tacos, baby-foot, air hockey et consoles PlayStation et Xbox. Venez manger et jouer entre amis ou en famille." />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts : Bricolage Grotesque + Instrument Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
   <!-- CSS -->
@@ -30,760 +31,544 @@
 
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
-        <a href="#menu">Menu</a>
-        <a href="#menus-gamer">Menus Gaming</a>
-        <a href="#gaming">Gaming</a>
-        <a href="#reservation">Réservation</a>
-        <a href="#evenements">Événements</a>
-        <a href="#galerie">Galerie de Obelix</a>
+        <a href="#menu">La carte</a>
+        <a href="#formules">Formules</a>
+        <a href="#attractions">Attractions</a>
+        <a href="#reservation">Réserver</a>
+        <a href="#evenements">Tournois</a>
+        <a href="#galerie">Photos</a>
         <a href="#infos">Infos</a>
         <a href="#reservation" class="btn btn-primary nav-cta">Réserver</a>
       </nav>
 
-      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- Mobile menu -->
-  <div class="mobile-menu" id="mobileMenu">
+  <!-- Menu mobile -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile">
     <a href="#accueil">Accueil</a>
-    <a href="#menu">Menu Fast-Food</a>
-    <a href="#menus-gamer">Menus Gaming</a>
-    <a href="#gaming">Espace Gaming</a>
+    <a href="#menu">La carte</a>
+    <a href="#formules">Formules repas + jeu</a>
+    <a href="#attractions">Les attractions</a>
     <a href="#reservation">Réservation</a>
-    <a href="#evenements">Événements</a>
-    <a href="#galerie">Galerie du Obelix</a>
-    <a href="#infos">à propos</a>
-    <a href="#extras">Fidélité & +</a>
-    <a href="#reservation" class="btn btn-primary" style="margin-top:1rem;text-align:center;">Réserver maintenant</a>
-  </div>
+    <a href="#evenements">Tournois et soirées</a>
+    <a href="#galerie">Photos</a>
+    <a href="#infos">Infos pratiques</a>
+    <a href="#extras">Fidélité &amp; groupes</a>
+    <a href="#reservation" class="btn btn-primary mobile-cta">Réserver maintenant</a>
+  </nav>
 
-  <!-- ========== 1. ACCUEIL ========== -->
-  <section class="hero" id="accueil">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="hero-badge">🔥 Nouveau — Sessions PS5 disponibles</div>
-        <h1>Mange. Joue.<br><span class="highlight">Domine.</span></h1>
-        <p class="hero-desc">
-          OBÉLIX, c’est le combo parfait entre burgers juteux, tacos qui claquent et sessions gaming sur console
-          dernière gen. Viens en crew ou en solo — on s’occupe du reste.
-        </p>
-        <div class="hero-actions">
-          <a href="#reservation" class="btn btn-primary">Réserver une session</a>
-          <a href="#menu" class="btn btn-secondary">Voir le menu</a>
-        </div>
-        <div class="hero-meta">
-          <div>
-            <strong>Horaires</strong>
-            Lun–Jeu 12h–23h · Ven–Sam 12h–01h · Dim 14h–22h
+  <main>
+    <!-- ========== 1. ACCUEIL ========== -->
+    <section class="hero section-white" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-status-row">
+            <span class="stamp-tag">Deux Lions · Lomé</span>
+            <span class="open-status" id="openStatus" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="openStatusText">Ouvert</span>
+            </span>
           </div>
-          <div>
-            <strong>Adresse</strong>
-            Lomé, deux lions
+
+          <h1>Le fast-food où l’on joue.</h1>
+
+          <p class="hero-desc">
+            Burgers, tacos, baby-foot, air hockey et consoles PlayStation et Xbox au même endroit, pour passer un bon
+            moment entre amis, en famille ou entre collègues.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#reservation" class="btn btn-primary">Réserver</a>
+            <a href="#menu" class="btn btn-secondary">Voir la carte</a>
+          </div>
+
+          <dl class="hero-meta">
+            <div>
+              <dt>Horaires d’ouverture</dt>
+              <dd>Lun–Jeu 12h–23h · Ven–Sam 12h–01h · Dim 14h–22h</dd>
+            </div>
+            <div>
+              <dt>Adresse</dt>
+              <dd>Deux Lions, Lomé · Tél. 90 55 63 22</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame" role="img" aria-label="Emplacement photo principale OBÉLIX">
+            <div class="hero-frame-inner">
+              <span class="photo-tag">Photo : Façade &amp; salle OBÉLIX</span>
+              <span class="photo-note">Format carré recommandé</span>
+            </div>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <span>LOMÉ</span>
+            <strong>DEUX LIONS</strong>
+            <span>MANGER &amp; JOUER</span>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="hero-visual">
-        <div class="hero-card">
-          <div style="display:flex;gap:1.5rem;align-items:center;position:relative;z-index:1;">
-            <span class="hero-emoji" aria-hidden="true">🍔</span>
-            <span class="hero-emoji-2" aria-hidden="true">🎮</span>
+    <!-- ========== 2. LA CARTE ========== -->
+    <section class="section section-beige" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="o-motif" aria-hidden="true"></span>
+            <span>01 — Restauration</span>
           </div>
-          <span class="hero-card-label">Fast-Food × Gaming</span>
+          <h2 class="section-title">La carte</h2>
+          <p class="section-sub">
+            Burgers, tacos, boissons fraîches et desserts préparés sur place. Choisissez une catégorie ou filtrez selon
+            vos goûts.
+          </p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="menu-tabs" role="tablist" aria-label="Catégories de la carte">
+            <button class="menu-tab active" data-cat="all" role="tab" aria-selected="true">Tout</button>
+            <button class="menu-tab" data-cat="burgers" role="tab" aria-selected="false">Burgers</button>
+            <button class="menu-tab" data-cat="tacos" role="tab" aria-selected="false">Tacos</button>
+            <button class="menu-tab" data-cat="boissons" role="tab" aria-selected="false">Boissons</button>
+            <button class="menu-tab" data-cat="desserts" role="tab" aria-selected="false">Desserts</button>
+          </div>
+
+          <div class="menu-filters">
+            <label class="filter-check">
+              <input type="checkbox" id="filterVeg" />
+              <span>Végétarien</span>
+            </label>
+            <label class="filter-check">
+              <input type="checkbox" id="filterSpicy" />
+              <span>Épicé</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="menu-list" id="menuList" aria-live="polite">
+          <!-- Injecté dynamiquement depuis js/main.js -->
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ========== 2. MENU FAST-FOOD ========== -->
-  <section class="section" id="menu">
-    <div class="container">
-      <h2 class="section-title reveal">Le Menu</h2>
-      <p class="section-sub reveal">Burgers maison, tacos croustillants, boissons et desserts. Filtre selon tes envies.
-      </p>
-
-      <div class="menu-tabs reveal" role="tablist">
-        <button class="menu-tab active" data-cat="all" role="tab">Tout</button>
-        <button class="menu-tab" data-cat="burgers" role="tab">Burgers</button>
-        <button class="menu-tab" data-cat="tacos" role="tab">Tacos</button>
-        <button class="menu-tab" data-cat="boissons" role="tab">Boissons</button>
-        <button class="menu-tab" data-cat="desserts" role="tab">Desserts</button>
-      </div>
-
-      <div class="menu-filters reveal">
-        <label><input type="checkbox" id="filterVeg" /> Végétarien</label>
-        <label><input type="checkbox" id="filterSpicy" /> Épicé 🌶️</label>
-      </div>
-
-      <div class="menu-grid" id="menuGrid">
-        <!-- Burgers -->
-        <article class="food-card" data-cat="burgers" data-veg="0" data-spicy="0">
-          <div class="food-img">
-            <span>🍔</span>
-            <div class="badges"><span class="badge badge-new">Nouveau</span></div>
+    <!-- ========== 3. FORMULES REPAS + JEU ========== -->
+    <section class="section section-white" id="formules">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="o-motif" aria-hidden="true"></span>
+            <span>02 — Tickets combinés</span>
           </div>
-          <div class="food-body">
-            <h3>Obélix Smash</h3>
-            <p>Double smash beef, cheddar affiné, sauce secrète, oignons confits.</p>
-            <div class="food-footer">
-              <span class="food-price">2000fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="food-card" data-cat="burgers" data-veg="0" data-spicy="1">
-          <div class="food-img">
-            <span>🍔</span>
-            <div class="badges"><span class="badge badge-spicy">Épicé</span></div>
-          </div>
-          <div class="food-body">
-            <h3>Fire Pixel</h3>
-            <p>Poulet croustillant, sauce pimentée, jalapeños, coleslaw.</p>
-            <div class="food-footer">
-              <span class="food-price">4000fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="food-card" data-cat="burgers" data-veg="1" data-spicy="0">
-          <div class="food-img">
-            <span>🥗</span>
-            <div class="badges"><span class="badge badge-veg">Végé</span></div>
-          </div>
-          <div class="food-body">
-            <h3>Green Quest</h3>
-            <p>Steak végétal, avocat, tomate, roquette, mayo citronnée.</p>
-            <div class="food-footer">
-              <span class="food-price">2500fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Tacos -->
-        <article class="food-card" data-cat="tacos" data-veg="0" data-spicy="0">
-          <div class="food-img"><span>🌮</span></div>
-          <div class="food-body">
-            <h3>Tacos Classique</h3>
-            <p>Viande au choix, frites, sauce fromagère, crudités.</p>
-            <div class="food-footer">
-              <span class="food-price">3000fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="food-card" data-cat="tacos" data-veg="0" data-spicy="1">
-          <div class="food-img">
-            <span>🌮</span>
-            <div class="badges"><span class="badge badge-spicy">Épicé</span></div>
-          </div>
-          <div class="food-body">
-            <h3>Tacos Inferno</h3>
-            <p>Poulet pané, sauce harissa, cheddar, oignons frits.</p>
-            <div class="food-footer">
-              <span class="food-price">3500fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="food-card" data-cat="tacos" data-veg="1" data-spicy="0">
-          <div class="food-img">
-            <span>🌮</span>
-            <div class="badges"><span class="badge badge-veg">Végé</span></div>
-          </div>
-          <div class="food-body">
-            <h3>Tacos Veggie</h3>
-            <p>Falafels croustillants, houmous, crudités, sauce yaourt.</p>
-            <div class="food-footer">
-              <span class="food-price">1500fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Boissons -->
-        <article class="food-card" data-cat="boissons" data-veg="1" data-spicy="0">
-          <div class="food-img"><span>🥤</span></div>
-          <div class="food-body">
-            <h3>Soda Maison</h3>
-            <p>Cola, orange, citron ou fruits rouges. 50 cl.</p>
-            <div class="food-footer">
-              <span class="food-price">700fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="food-card" data-cat="boissons" data-veg="1" data-spicy="0">
-          <div class="food-img"><span>🧃</span></div>
-          <div class="food-body">
-            <h3>Milkshake Pixel</h3>
-            <p>Vanille, chocolat ou fraise. Topping crunchy.</p>
-            <div class="food-footer">
-              <span class="food-price">1000fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Desserts -->
-        <article class="food-card" data-cat="desserts" data-veg="1" data-spicy="0">
-          <div class="food-img"><span>🍩</span></div>
-          <div class="food-body">
-            <h3>Cookie XXL</h3>
-            <p>Cookie chocolat fondant, pépites, noix de pécan.</p>
-            <div class="food-footer">
-              <span class="food-price">1500fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="food-card" data-cat="desserts" data-veg="1" data-spicy="0">
-          <div class="food-img"><span>🍦</span></div>
-          <div class="food-body">
-            <h3>Sundae Gamer</h3>
-            <p>Glace vanille, sauce chocolat, vermicelles, chantilly.</p>
-            <div class="food-footer">
-              <span class="food-price">1500fcfa</span>
-              <button class="btn btn-purple" style="padding:0.5rem 1rem;font-size:0.85rem;"
-                onclick="openModal('order')">Commander</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 3. MENUS GAMER ========== -->
-  <section class="section" id="menus-gamer"
-    style="background: linear-gradient(180deg, transparent, rgba(138,43,226,0.06), transparent);">
-    <div class="container">
-      <h2 class="section-title reveal">Menus Gaming</h2>
-      <p class="section-sub reveal">Repas + temps de jeu inclus. Le deal parfait pour une session complète.</p>
-
-      <div class="gamer-grid">
-        <article class="gamer-card">
-          <h3>Solo Starter</h3>
-          <p style="color:var(--text-muted);font-size:0.9rem;">Idéal pour découvrir</p>
-          <div class="price">3000fcfa <span>/ pers.</span></div>
-          <ul>
-            <li>1 burger ou tacos au choix</li>
-            <li>Boisson 33 cl</li>
-            <li>1 heure de console</li>
-            <li>Casque inclus</li>
-          </ul>
-          <button class="btn btn-primary" style="width:100%;" onclick="scrollToResa('xbox')">Choisir</button>
-        </article>
-
-        <article class="gamer-card featured">
-          <h3>Duo Domination</h3>
-          <p style="color:var(--text-muted);font-size:0.9rem;">Le plus choisi</p>
-          <div class="price">5000fcfa <span>/ 2 pers.</span></div>
-          <ul>
-            <li>2 burgers ou tacos</li>
-            <li>2 boissons</li>
-            <li>2 heures de console partagée</li>
-            <li>Priorité PS5 / Xbox Series</li>
-          </ul>
-          <button class="btn btn-primary" style="width:100%;" onclick="scrollToResa('ps5')">Choisir</button>
-        </article>
-
-        <article class="gamer-card">
-          <h3>Squad Night</h3>
-          <p style="color:var(--text-muted);font-size:0.9rem;">Jusqu’à 4 joueurs</p>
-          <div class="price">10000fcfa<span>/ équipe</span></div>
-          <ul>
-            <li>4 menus complets</li>
-            <li>3 heures de salle privée</li>
-            <li>Écrans partagés / LAN</li>
-            <li>Snack offert</li>
-          </ul>
-          <button class="btn btn-primary" style="width:100%;" onclick="scrollToResa('ps5')">Choisir</button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 4. ESPACE GAMING ========== -->
-  <section class="section" id="gaming">
-    <div class="container">
-      <h2 class="section-title reveal">Espace Gaming</h2>
-      <p class="section-sub reveal">Consoles dernière génération, jeux à la carte et ambiance immersive.</p>
-
-      <div class="consoles-grid">
-        <div class="console-card" data-console="xbox">
-          <div class="console-icon">🟩</div>
-          <h4>Xbox Series X</h4>
-          <p class="qty"><strong>4</strong> postes</p>
+          <h2 class="section-title">Formules repas + jeu</h2>
+          <p class="section-sub">
+            Un repas complet et du temps de jeu sur console ou sur les tables, à tarif simple.
+          </p>
         </div>
-        <div class="console-card" data-console="ps5">
-          <div class="console-icon">🟦</div>
-          <h4>PlayStation 5</h4>
-          <p class="qty"><strong>6</strong> postes — Mise en avant</p>
-        </div>
-        <div class="console-card ps-highlight" data-console="ps5">
-          <div class="console-icon">🎮</div>
-          <h4>PS5 Pro / DualSense</h4>
-          <p class="qty"><strong>2</strong> postes premium</p>
-        </div>
-        <div class="console-card" data-console="ps4">
-          <div class="console-icon">⬛</div>
-          <h4>PS4 / PS4 Pro</h4>
-          <p class="qty"><strong>4</strong> postes</p>
-        </div>
-        <div class="console-card" data-console="ps3">
-          <div class="console-icon">💿</div>
-          <h4>PS3 (Rétro)</h4>
-          <p class="qty"><strong>2</strong> postes</p>
+
+        <div class="formules-list" id="formulesList">
+          <!-- Injecté dynamiquement depuis js/main.js -->
         </div>
       </div>
+    </section>
 
-      <div class="games-section reveal">
-        <h3>Jeux populaires par plateforme</h3>
-        <div style="margin-bottom:1.25rem;">
-          <strong style="color:var(--yellow);font-size:0.9rem;">PlayStation (PS5 / PS4)</strong>
-          <div class="games-list" style="margin-top:0.5rem;">
-            <span class="game-tag">FC 25</span>
-            <span class="game-tag">Call of Duty</span>
-            <span class="game-tag">Fortnite</span>
-            <span class="game-tag">Spider-Man 2</span>
-            <span class="game-tag">God of War Ragnarök</span>
-            <span class="game-tag">Tekken 8</span>
-            <span class="game-tag">Rocket League</span>
-            <span class="game-tag">NBA 2K</span>
+    <!-- ========== 4. LES ATTRACTIONS ========== -->
+    <section class="section section-dark" id="attractions">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="o-motif o-motif-light" aria-hidden="true"></span>
+            <span>03 — Salle de jeux</span>
           </div>
+          <h2 class="section-title">Les attractions</h2>
+          <p class="section-sub">
+            Tables de baby-foot et d’air hockey, plus nos postes PlayStation et Xbox. Cliquez sur une ligne pour
+            pré-remplir une réservation.
+          </p>
         </div>
-        <div>
-          <strong style="color:var(--yellow);font-size:0.9rem;">Xbox</strong>
-          <div class="games-list" style="margin-top:0.5rem;">
-            <span class="game-tag">Halo Infinite</span>
-            <span class="game-tag">Forza Horizon</span>
-            <span class="game-tag">Minecraft</span>
-            <span class="game-tag">Sea of Thieves</span>
-            <span class="game-tag">Gears</span>
-            <span class="game-tag">Game Pass inclus</span>
+
+        <div class="table-wrap">
+          <table class="attractions-table">
+            <thead>
+              <tr>
+                <th scope="col">Attraction</th>
+                <th scope="col">Équipement</th>
+                <th scope="col">Joueurs</th>
+                <th scope="col">Tarif</th>
+                <th scope="col" class="col-action">Réservation</th>
+              </tr>
+            </thead>
+            <tbody id="attractionsBody">
+              <!-- Injecté dynamiquement depuis js/main.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="attractions-subgrid">
+          <div class="tarifs-consoles">
+            <h3>Tarifs consoles à l’heure</h3>
+            <dl class="tarif-lines">
+              <div>
+                <dt>1 heure</dt>
+                <dd>1 500 FCFA</dd>
+              </div>
+              <div>
+                <dt>2 heures</dt>
+                <dd>2 500 FCFA</dd>
+              </div>
+              <div>
+                <dt>Après-midi (4 heures)</dt>
+                <dd>4 000 FCFA</dd>
+              </div>
+              <div>
+                <dt>Soirée (location pour un tournoi entre amis)</dt>
+                <dd>10 000 FCFA</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="games-box">
+            <h3>Jeux disponibles sur console</h3>
+            <div class="games-group">
+              <p class="games-platform">PlayStation (PS5 / PS4)</p>
+              <p class="games-inline">
+                FC 25 · Call of Duty · Fortnite · Spider-Man 2 · God of War Ragnarök · Tekken 8 · Rocket League · NBA 2K
+              </p>
+            </div>
+            <div class="games-group">
+              <p class="games-platform">Xbox</p>
+              <p class="games-inline">
+                Halo Infinite · Forza Horizon · Minecraft · Sea of Thieves · Gears · Catalogue Game Pass inclus
+              </p>
+            </div>
+            <p class="ambiance-note">
+              Salle climatisée, grand écran pour les matchs, boissons et plats servis directement à votre table ou à
+              votre
+              poste.
+            </p>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="pricing-row reveal">
-        <div class="price-box">
-          <div class="label">1 heure</div>
-          <div class="value">1500fcfa</div>
-        </div>
-        <div class="price-box">
-          <div class="label">2 heures</div>
-          <div class="value">2500fcfa</div>
-        </div>
-        <div class="price-box">
-          <div class="label">Après-midi (4h)</div>
-          <div class="value">4000fcfa</div>
-        </div>
-        <div class="price-box">
-          <div class="label">Soirée (location d'une play pour un long championnat)</div>
-          <div class="value">10000fcfa</div>
-        </div>
-      </div>
-
-      <p class="ambiance-text reveal">
-        Salle climatisée, sièges gaming, casques sans fil, éclairage RGB et écran géant pour les matchs. Ambiance
-        détendue le jour, compétitive le soir. Snacks et boissons livrés directement à ta place.
-      </p>
-    </div>
-  </section>
-
-  <!-- ========== 5. RÉSERVATION ========== -->
-  <section class="section" id="reservation"
-    style="background: linear-gradient(180deg, transparent, rgba(255,212,0,0.04), transparent);">
-    <div class="container">
-      <h2 class="section-title reveal">Réserver une session</h2>
-      <p class="section-sub reveal">Choisis ta console, ton créneau et le nombre de joueurs. Confirmation immédiate côté
-        interface.</p>
-
-      <div class="resa-grid">
-        <form class="resa-form reveal" id="resaForm" novalidate>
-          <div class="form-group">
-            <label for="console">Console *</label>
-            <select id="console" name="console" required>
-              <option value="">— Choisir —</option>
-              <option value="ps5">PlayStation 5</option>
-              <option value="ps5pro">PS5 Pro (premium)</option>
-              <option value="xbox">Xbox Series X</option>
-              <option value="ps4">PS4 / PS4 Pro</option>
-              <option value="ps3">PS3 (Rétro)</option>
-            </select>
-            <span class="error">Merci de sélectionner une console.</span>
+    <!-- ========== 5. RÉSERVATION ========== -->
+    <section class="section section-beige" id="reservation">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="o-motif" aria-hidden="true"></span>
+            <span>04 — Réserver une table ou un poste</span>
           </div>
+          <h2 class="section-title">Réservation</h2>
+          <p class="section-sub">
+            Choisissez votre attraction ou console, votre créneau et le nombre de personnes.
+          </p>
+        </div>
 
-          <div class="form-row">
+        <div class="resa-grid">
+          <form class="resa-form" id="resaForm" novalidate>
             <div class="form-group">
-              <label for="date">Date *</label>
-              <input type="date" id="date" name="date" required />
-              <span class="error">Date requise.</span>
-            </div>
-            <div class="form-group">
-              <label for="creneau">Créneau *</label>
-              <select id="creneau" name="creneau" required>
+              <label for="console">Attraction ou console *</label>
+              <select id="console" name="console" required>
                 <option value="">— Choisir —</option>
-                <option value="12-14">12h – 14h</option>
-                <option value="14-16">14h – 16h</option>
-                <option value="16-18">16h – 18h</option>
-                <option value="18-20">18h – 20h</option>
-                <option value="20-22">20h – 22h</option>
-                <option value="22-00">22h – 00h</option>
+                <option value="babyfoot">Baby-foot</option>
+                <option value="airhockey">Air hockey</option>
+                <option value="ps5">PlayStation 5</option>
+                <option value="ps5pro">PlayStation 5 Pro</option>
+                <option value="xbox">Xbox Series X</option>
+                <option value="ps4">PS4 / PS4 Pro</option>
+                <option value="ps3">PS3</option>
               </select>
-              <span class="error">Créneau requis.</span>
+              <span class="error">Merci de choisir une attraction ou une console.</span>
             </div>
-          </div>
 
-          <div class="form-group">
-            <label for="joueurs">Nombre de joueurs *</label>
-            <select id="joueurs" name="joueurs" required>
-              <option value="">— Choisir —</option>
-              <option value="1">1 joueur</option>
-              <option value="2">2 joueurs</option>
-              <option value="3">3 joueurs</option>
-              <option value="4">4 joueurs</option>
-            </select>
-            <span class="error">Indique le nombre de joueurs.</span>
-          </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Date *</label>
+                <input type="date" id="date" name="date" required />
+                <span class="error">Merci d’indiquer une date.</span>
+              </div>
+              <div class="form-group">
+                <label for="creneau">Créneau *</label>
+                <select id="creneau" name="creneau" required>
+                  <option value="">— Choisir —</option>
+                  <option value="12-14">12h – 14h</option>
+                  <option value="14-16">14h – 16h</option>
+                  <option value="16-18">16h – 18h</option>
+                  <option value="18-20">18h – 20h</option>
+                  <option value="20-22">20h – 22h</option>
+                  <option value="22-00">22h – 00h</option>
+                </select>
+                <span class="error">Merci de choisir un créneau.</span>
+              </div>
+            </div>
 
-          <div class="form-row">
             <div class="form-group">
-              <label for="nom">Nom *</label>
-              <input type="text" id="nom" name="nom" placeholder="Ton pseudo ou nom" required minlength="2" />
-              <span class="error">Nom trop court (min. 2 caractères).</span>
+              <label for="joueurs">Nombre de joueurs *</label>
+              <select id="joueurs" name="joueurs" required>
+                <option value="">— Choisir —</option>
+                <option value="1">1 joueur</option>
+                <option value="2">2 joueurs</option>
+                <option value="3">3 joueurs</option>
+                <option value="4">4 joueurs</option>
+              </select>
+              <span class="error">Merci d’indiquer le nombre de joueurs.</span>
             </div>
-            <div class="form-group">
-              <label for="tel">Téléphone *</label>
-              <input type="tel" id="tel" name="tel" placeholder="06 12 34 56 78" required
-                pattern="[0-9\s\+\-\.]{10,}" />
-              <span class="error">Numéro invalide.</span>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nom">Nom ou prénom *</label>
+                <input type="text" id="nom" name="nom" placeholder="Ex. Koffi" required minlength="2" />
+                <span class="error">Nom trop court (minimum 2 caractères).</span>
+              </div>
+              <div class="form-group">
+                <label for="tel">Téléphone *</label>
+                <input type="tel" id="tel" name="tel" placeholder="90 55 63 22" required pattern="[0-9\s\+\-\.]{8,}" />
+                <span class="error">Numéro invalide (minimum 8 chiffres).</span>
+              </div>
             </div>
-          </div>
 
-          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">Confirmer la
-            réservation</button>
+            <button type="submit" class="btn btn-primary btn-full">Confirmer la réservation</button>
 
-          <div class="success-msg" id="resaSuccess">
-            <h4>✅ Réservation enregistrée !</h4>
-            <p>On t’attend. Un SMS de confirmation arrivera sous peu (simulation).</p>
-          </div>
-        </form>
+            <div class="success-msg" id="resaSuccess" role="status" aria-live="polite">
+              <h4>Réservation enregistrée</h4>
+              <p>Nous vous attendons à Deux Lions. Un message de confirmation est simulé dans cette maquette.</p>
+              <button type="button" class="btn btn-secondary" id="resaResetBtn">Faire une autre réservation</button>
+            </div>
+          </form>
 
-        <div class="resa-info reveal">
-          <h3>Infos utiles</h3>
-          <ul>
-            <li>Réservation gratuite — paiement sur place ou via menus gamer.</li>
-            <li>Arrive 10 min avant pour installer ton compte / profil.</li>
-            <li>Annulation possible jusqu’à 2 h avant le créneau.</li>
-            <li>Les postes PS5 sont prioritaires pour les menus Duo & Squad.</li>
-            <li>Casques et manettes supplémentaires sur demande.</li>
-          </ul>
-          <a href="#menus-gamer" class="btn btn-secondary">Voir les menus gamer</a>
+          <aside class="resa-info">
+            <h3>Bon à savoir</h3>
+            <ul class="bullet-lines">
+              <li>Réservation sans frais, règlement sur place à votre arrivée.</li>
+              <li>Arrivez 10 minutes avant l’heure pour vous installer tranquillement.</li>
+              <li>Annulation possible jusqu’à 2 heures avant le créneau choisi.</li>
+              <li>Les formules repas + jeu incluent le temps de partie indiqué.</li>
+              <li>Manettes supplémentaires et balles de baby-foot fournies au comptoir.</li>
+            </ul>
+            <a href="#formules" class="btn btn-secondary">Voir les formules repas + jeu</a>
+          </aside>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ========== 6. ÉVÉNEMENTS / TOURNOIS ========== -->
-  <section class="section" id="evenements">
-    <div class="container">
-      <h2 class="section-title reveal">Événements & Tournois</h2>
-      <p class="section-sub reveal">Compétitions, soirées thématiques et cash prizes. Inscris-toi en un clic.</p>
-
-      <div class="events-grid">
-        <div class="event-list">
-          <article class="event-card">
-            <div class="event-date">
-              <span class="day">20</span>
-              <span class="month">Déc</span>
-            </div>
-            <div class="event-body">
-              <h4>Tournoi FC 25 — Coupe OBÉLIX</h4>
-              <p>16 joueurs · Format élimination directe · Cash prize 150 €</p>
-              <button class="btn btn-purple" style="padding:0.45rem 1rem;font-size:0.85rem;"
-                onclick="openModal('event', 'Tournoi FC 25')">S’inscrire</button>
-            </div>
-          </article>
-
-          <article class="event-card">
-            <div class="event-date">
-              <span class="day">27</span>
-              <span class="month">Déc</span>
-            </div>
-            <div class="event-body">
-              <h4>Soirée Call of Duty — Ranked Night</h4>
-              <p>Squads de 4 · Classement interne · Boissons offertes aux top 3</p>
-              <button class="btn btn-purple" style="padding:0.45rem 1rem;font-size:0.85rem;"
-                onclick="openModal('event', 'Soirée Call of Duty')">S’inscrire</button>
-            </div>
-          </article>
-
-          <article class="event-card">
-            <div class="event-date">
-              <span class="day">03</span>
-              <span class="month">Jan</span>
-            </div>
-            <div class="event-body">
-              <h4>Retro Night — PS3 Classics</h4>
-              <p>God of War, Uncharted, FIFA 14… Ambiance nostalgie + snacks</p>
-              <button class="btn btn-purple" style="padding:0.45rem 1rem;font-size:0.85rem;"
-                onclick="openModal('event', 'Retro Night')">S’inscrire</button>
-            </div>
-          </article>
-
-          <article class="event-card">
-            <div class="event-date">
-              <span class="day">10</span>
-              <span class="month">Jan</span>
-            </div>
-            <div class="event-body">
-              <h4>Tournoi Tekken 8 — King of the Ring</h4>
-              <p>1v1 · Bracket · Prix en bons d’achat OBÉLIX</p>
-              <button class="btn btn-purple" style="padding:0.45rem 1rem;font-size:0.85rem;"
-                onclick="openModal('event', 'Tournoi Tekken 8')">S’inscrire</button>
-            </div>
-          </article>
+    <!-- ========== 6. TOURNOIS ET SOIRÉES ========== -->
+    <section class="section section-white" id="evenements">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="o-motif" aria-hidden="true"></span>
+            <span>05 — Au programme</span>
+          </div>
+          <h2 class="section-title">Tournois et soirées</h2>
+          <p class="section-sub">
+            Tournois de baby-foot, d’air hockey et de consoles. Inscription directe en ligne.
+          </p>
         </div>
-        <!-- ========== à déplacer pour mettre à jour ========== -->
-        <div class="ranking-box reveal">
-          <h3>🏆 Classement du mois</h3>
-          <div class="rank-item">
-            <span class="rank-pos gold">1</span>
-            <span class="rank-name">ShadowFox</span>
-            <span class="rank-pts">1 240 pts</span>
+
+        <div class="events-grid">
+          <div class="event-list" id="eventList">
+            <!-- Injecté dynamiquement depuis js/main.js -->
           </div>
-          <div class="rank-item">
-            <span class="rank-pos silver">2</span>
-            <span class="rank-name">PixelQueen</span>
-            <span class="rank-pts">1 105 pts</span>
-          </div>
-          <div class="rank-item">
-            <span class="rank-pos bronze">3</span>
-            <span class="rank-name">NoobSlayer</span>
-            <span class="rank-pts">980 pts</span>
-          </div>
-          <div class="rank-item">
-            <span class="rank-pos other">4</span>
-            <span class="rank-name">ProGamer42</span>
-            <span class="rank-pts">875 pts</span>
-          </div>
-          <div class="rank-item">
-            <span class="rank-pos other">5</span>
-            <span class="rank-name">AstérixKid</span>
-            <span class="rank-pts">820 pts</span>
-          </div>
+
+          <aside class="ranking-box">
+            <h3>Classement du mois</h3>
+            <p class="ranking-note">Points cumulés sur les tournois du vendredi et du samedi.</p>
+            <ol class="ranking-list" id="rankingList">
+              <!-- Injecté dynamiquement depuis js/main.js -->
+            </ol>
+          </aside>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ========== 7. GALERIE ========== -->
-  <section class="section" id="galerie"
-    style="background: linear-gradient(180deg, transparent, rgba(138,43,226,0.05), transparent);">
-    <div class="container">
-      <h2 class="section-title reveal">Galerie de Obelix</h2>
-      <p class="section-sub reveal">Un aperçu de l’ambiance OBÉLIX. Clique pour agrandir.</p>
+    <!-- ========== 7. PHOTOS ========== -->
+    <section class="section section-beige" id="galerie">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="o-motif" aria-hidden="true"></span>
+            <span>06 — Le lieu en images</span>
+          </div>
+          <h2 class="section-title">Photos</h2>
+          <p class="section-sub">
+            Emplacements des photos d’OBÉLIX. Cliquez sur un cadre pour l’agrandir.
+          </p>
+        </div>
 
-      <div class="gallery-grid" id="galleryGrid">
-        <div class="gallery-item" data-label="Salle gaming RGB">
-          <div class="placeholder">🎮</div>
-          <div class="overlay">🔍</div>
-        </div>
-        <div class="gallery-item" data-label="Burger smash">
-          <div class="placeholder">🍔</div>
-          <div class="overlay">🔍</div>
-        </div>
-        <div class="gallery-item" data-label="Tournoi en cours">
-          <div class="placeholder">🏆</div>
-          <div class="overlay">🔍</div>
-        </div>
-        <div class="gallery-item" data-label="Zone PS5">
-          <div class="placeholder">🟦</div>
-          <div class="overlay">🔍</div>
-        </div>
-        <div class="gallery-item" data-label="Tacos & frites">
-          <div class="placeholder">🌮</div>
-          <div class="overlay">🔍</div>
-        </div>
-        <div class="gallery-item" data-label="Soirée friends">
-          <div class="placeholder">👾</div>
-          <div class="overlay">🔍</div>
-        </div>
-        <div class="gallery-item" data-label="Écran géant">
-          <div class="placeholder">📺</div>
-          <div class="overlay">🔍</div>
-        </div>
-        <div class="gallery-item" data-label="Coin détente">
-          <div class="placeholder">🛋️</div>
-          <div class="overlay">🔍</div>
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Injecté dynamiquement depuis js/main.js -->
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ========== 8. INFOS PRATIQUES ========== -->
-  <section class="section" id="infos">
-    <div class="container">
-      <h2 class="section-title reveal">Infos pratiques</h2>
-      <p class="section-sub reveal">Tout ce qu’il faut savoir pour venir nous voir.</p>
+    <!-- ========== 8. INFOS PRATIQUES & SERVICES ========== -->
+    <section class="section section-white" id="infos">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">
+            <span class="o-motif" aria-hidden="true"></span>
+            <span>07 — Venir chez nous</span>
+          </div>
+          <h2 class="section-title">Infos pratiques</h2>
+          <p class="section-sub">Adresse, horaires, téléphone et services pour les groupes.</p>
+        </div>
 
-      <div class="infos-grid">
-        <div class="info-card reveal">
-          <h3>📍 Adresse & Accès</h3>
-          <p><strong>OBÉLIX</strong><br>Lomé<br>Deux lions</p>
-          <p></p>
-          <p>Parking public à 3 min à pied.</p>
-          <div class="map-placeholder">
-            <span>🗺️</span>
-            Carte interactive (placeholder)<br>
-            <small>Remplacer par Google Maps / OpenStreetMap</small>
+        <div class="infos-grid">
+          <div class="info-block">
+            <h3>Adresse et accès</h3>
+            <p class="info-lead"><strong>OBÉLIX</strong> — Quartier Deux Lions, Lomé</p>
+            <p>Stationnement possible à proximité immédiate.</p>
+            <div class="map-placeholder" role="region" aria-label="Emplacement du plan d'accès">
+              <span class="map-title">Plan d’accès</span>
+              <span class="map-sub">Case de carte (Google Maps ou OpenStreetMap)</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h3>Horaires et téléphone</h3>
+            <dl class="hours-list">
+              <div>
+                <dt>Lundi – Jeudi</dt>
+                <dd>12h00 – 23h00</dd>
+              </div>
+              <div>
+                <dt>Vendredi – Samedi</dt>
+                <dd>12h00 – 01h00</dd>
+              </div>
+              <div>
+                <dt>Dimanche</dt>
+                <dd>14h00 – 22h00</dd>
+              </div>
+            </dl>
+
+            <div class="contact-block">
+              <p><strong>Téléphone :</strong> <a href="tel:+22890556322">90 55 63 22</a></p>
+              <p><strong>E-mail :</strong> <a href="mailto:contact@obelix-lome.tg">contact@obelix-lome.tg</a></p>
+            </div>
+
+            <div class="socials">
+              <a href="#" class="social-link" onclick="alert('Lien Instagram à ajouter');return false;">Instagram</a>
+              <a href="#" class="social-link" onclick="alert('Lien TikTok à ajouter');return false;">TikTok</a>
+              <a href="#" class="social-link" onclick="alert('Lien WhatsApp à ajouter');return false;">WhatsApp</a>
+            </div>
           </div>
         </div>
 
-        <div class="info-card reveal">
-          <h3>🕐 Horaires</h3>
-          <ul>
-            <li>Lundi – Jeudi : 12h00 – 23h00</li>
-            <li>Vendredi – Samedi : 12h00 – 01h00</li>
-            <li>Dimanche : 14h00 – 22h00</li>
-          </ul>
-          <h3 style="margin-top:1.5rem;">📞 Contact</h3>
-          <p>Tél : 90 55 63 22</p>
-          <p>Email : contact@obelix-gaming.fr</p>
-          <div class="socials">
-            <a href="#" class="social-btn" aria-label="Instagram"
-              onclick="alert('Lien Instagram à configurer');return false;">📷</a>
-            <a href="#" class="social-btn" aria-label="TikTok"
-              onclick="alert('Lien TikTok à configurer');return false;">🎵</a>
-            <a href="#" class="social-btn" aria-label="Discord"
-              onclick="alert('Lien Discord à configurer');return false;">💬</a>
-            <a href="#" class="social-btn" aria-label="X / Twitter"
-              onclick="alert('Lien X à configurer');return false;">𝕏</a>
+        <div class="extras-section" id="extras">
+          <h3>Services et fidélité</h3>
+          <div class="extras-list">
+            <div class="extra-row">
+              <div class="extra-text">
+                <h4>Carte de fidélité</h4>
+                <p>1 point par tranche de 500 FCFA dépensés. 50 points = 1 heure de jeu offerte. 100 points = une
+                  formule
+                  repas + jeu offerte.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('fidelity')">Détails</button>
+            </div>
+
+            <div class="extra-row">
+              <div class="extra-text">
+                <h4>Commande à emporter</h4>
+                <p>Passez commande au comptoir ou par téléphone au 90 55 63 22, votre repas est prêt en 15 minutes.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('order')">Commander</button>
+            </div>
+
+            <div class="extra-row">
+              <div class="extra-text">
+                <h4>Anniversaires</h4>
+                <p>Tables réservées, repas pour le groupe, gâteau et accès aux jeux. Devis simple selon le nombre
+                  d’invités.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('birthday')">Demander un devis</button>
+            </div>
+
+            <div class="extra-row">
+              <div class="extra-text">
+                <h4>Privatisation</h4>
+                <p>Sortie entre collègues, pot d’équipe ou fête privée : réservez une partie ou toute la salle pour
+                  votre
+                  événement.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openModal('private')">Nous contacter</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ========== 9. EXTRAS ========== -->
-  <section class="section" id="extras">
-    <div class="container">
-      <h2 class="section-title reveal">Et aussi…</h2>
-      <p class="section-sub reveal">Fidélité, emporter, anniversaires et privatisation.</p>
-
-      <div class="extra-grid">
-        <article class="extra-card">
-          <div class="icon">🎴</div>
-          <h3>Carte de fidélité</h3>
-          <p>1 point par euro dépensé. 50 points = 1h de jeu offerte. 100 points = menu gamer gratuit.</p>
-          <button class="btn btn-secondary" style="padding:0.5rem 1.1rem;font-size:0.85rem;"
-            onclick="openModal('fidelity')">En savoir plus</button>
-        </article>
-
-        <article class="extra-card">
-          <div class="icon">🥡</div>
-          <h3>Commande à emporter</h3>
-          <p>Commande en ligne ou sur place, récupération en 15 min. Idéal avant une session chez toi.</p>
-          <button class="btn btn-secondary" style="padding:0.5rem 1.1rem;font-size:0.85rem;"
-            onclick="openModal('order')">Commander à emporter</button>
-        </article>
-
-        <article class="extra-card">
-          <div class="icon">🎂</div>
-          <h3>Anniversaires</h3>
-          <p>Formules anniversaire : salle privatisée, gâteau, jeux, animations. Devis sur demande.</p>
-          <button class="btn btn-secondary" style="padding:0.5rem 1.1rem;font-size:0.85rem;"
-            onclick="openModal('birthday')">Demander un devis</button>
-        </article>
-
-        <article class="extra-card">
-          <div class="icon">🏠</div>
-          <h3>Privatisations</h3>
-          <p>Entreprise, association, crew : privatise tout ou une partie de la salle pour ta soirée.</p>
-          <button class="btn btn-secondary" style="padding:0.5rem 1.1rem;font-size:0.85rem;"
-            onclick="openModal('private')">Nous contacter</button>
-        </article>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- ========== FOOTER ========== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="#accueil" class="logo" style="margin-bottom:1rem;display:inline-flex;">
-            <span class="logo-o"></span>
+          <a href="#accueil" class="logo footer-logo" aria-label="OBÉLIX - Retour en haut">
+            <span class="logo-o" aria-hidden="true"></span>
             <span>BÉLIX</span>
           </a>
-          <p>Fast-food & centre de gaming.<br>Mange. Joue. Domine.</p>
+          <p class="footer-tagline">Fast-food &amp; salle d’attractions à Lomé.<br>Burgers, tacos, baby-foot, air hockey
+            et
+            consoles.</p>
         </div>
+
         <div>
-          <h4>Navigation</h4>
-          <a href="#menu">Menu</a>
-          <a href="#menus-gamer">Menus Gamer</a>
-          <a href="#gaming">Espace Gaming</a>
+          <h4>La maison</h4>
+          <a href="#menu">La carte</a>
+          <a href="#formules">Formules repas + jeu</a>
+          <a href="#attractions">Les attractions</a>
           <a href="#reservation">Réservation</a>
         </div>
+
         <div>
-          <h4>Découvrir</h4>
-          <a href="#evenements">Événements</a>
-          <a href="#galerie">Galerie</a>
+          <h4>Sorties</h4>
+          <a href="#evenements">Tournois et soirées</a>
+          <a href="#galerie">Photos</a>
           <a href="#infos">Infos pratiques</a>
-          <a href="#extras">Fidélité & +</a>
+          <a href="#extras">Fidélité &amp; groupes</a>
         </div>
+
         <div>
           <h4>Contact</h4>
-          <p>Lomé, Deux lions</p>
+          <p>Deux Lions, Lomé</p>
           <p>90 55 63 22</p>
-          <p>contact@obelix-gaming.fr</p>
+          <p>contact@obelix-lome.tg</p>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <span>© 2025 OBÉLIX — Maquette de présentation</span>
+        <span>OBÉLIX Lomé — Maquette de présentation</span>
         <span>Tous droits réservés</span>
       </div>
     </div>
   </footer>
 
   <!-- ========== LIGHTBOX ========== -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">×</button>
-    <div class="lightbox-content">
-      <div class="placeholder" id="lightboxImg">🎮</div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Fermer l’aperçu">×</button>
+      <div class="lightbox-frame">
+        <span id="lightboxText">Photo</span>
+      </div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
   </div>
 
   <!-- ========== MODALS ========== -->
   <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modalClose" aria-label="Fermer">×</button>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Fermer la fenêtre">×</button>
       <div id="modalBody">
         <!-- Contenu injecté en JS -->
       </div>
     </div>
   </div>
-
-  <!-- ========== JAVASCRIPT ========== -->
 
   <!-- JavaScript -->
   <script src="js/main.js"></script>
