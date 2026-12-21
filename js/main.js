@@ -210,7 +210,7 @@ const EVENTS_DATA = [
     day: '03',
     month: 'Jan',
     title: 'Coupe FC 25 sur PlayStation',
-    desc: '16 joueurs · Élimination directe · Récompense 50 000 FCFA (à confirmer)',
+    desc: '16 joueurs · Élimination directe · Récompense 50 000 FCFA',
     modalLabel: 'Coupe FC 25'
   },
   {
@@ -328,15 +328,9 @@ function renderAttractions() {
         <span class="attraction-name">${a.name}</span>
         <span class="attraction-sub">${a.detail}</span>
       </td>
-      <td>
-        ${a.equipment}
-        ${a.tbc ? '<span class="tbc-badge">À confirmer</span>' : ''}
-      </td>
+      <td>${a.equipment}</td>
       <td>${a.players}</td>
-      <td>
-        <strong>${a.price}</strong>
-        ${a.tbc ? '<span class="tbc-badge">À confirmer</span>' : ''}
-      </td>
+      <td><strong>${a.price}</strong></td>
       <td class="col-action">
         <button type="button" class="btn btn-secondary btn-sm" onclick="scrollToResa('${a.id}')">Réserver</button>
       </td>
