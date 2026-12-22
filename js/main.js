@@ -1,5 +1,7 @@
 /* ==========================================================================
    DONNÉES FACILES À MODIFIER (CARTE, FORMULES, ATTRACTIONS, TOURNOIS, PHOTOS)
+   Pour ajouter une vraie photo d'un plat ou de la salle :
+   remplacez img: '' par le chemin du fichier, ex. img: 'images/smash.jpg'
    ========================================================================== */
 
 const MENU_ITEMS = [
@@ -10,7 +12,8 @@ const MENU_ITEMS = [
     desc: 'Double steak haché, cheddar, oignons caramélisés et sauce maison.',
     price: '2 000 FCFA',
     veg: false,
-    spicy: false
+    spicy: false,
+    img: ''
   },
   {
     name: 'Poulet Pimenté',
@@ -19,7 +22,8 @@ const MENU_ITEMS = [
     desc: 'Poulet pané croustillant, sauce pimentée, pickles et salade de chou.',
     price: '4 000 FCFA',
     veg: false,
-    spicy: true
+    spicy: true,
+    img: ''
   },
   {
     name: 'Burger Végé',
@@ -28,7 +32,8 @@ const MENU_ITEMS = [
     desc: 'Galette végétale, avocat, tomate, salade et sauce citronnée.',
     price: '2 500 FCFA',
     veg: true,
-    spicy: false
+    spicy: false,
+    img: ''
   },
   {
     name: 'Tacos Classique',
@@ -37,7 +42,8 @@ const MENU_ITEMS = [
     desc: 'Viande au choix, frites, sauce fromagère et crudités.',
     price: '3 000 FCFA',
     veg: false,
-    spicy: false
+    spicy: false,
+    img: ''
   },
   {
     name: 'Tacos Piquant',
@@ -46,7 +52,8 @@ const MENU_ITEMS = [
     desc: 'Poulet pané, sauce harissa, cheddar et oignons frits.',
     price: '3 500 FCFA',
     veg: false,
-    spicy: true
+    spicy: true,
+    img: ''
   },
   {
     name: 'Tacos Végétarien',
@@ -55,7 +62,8 @@ const MENU_ITEMS = [
     desc: 'Falafels, houmous, crudités et sauce yaourt.',
     price: '1 500 FCFA',
     veg: true,
-    spicy: false
+    spicy: false,
+    img: ''
   },
   {
     name: 'Soda Maison',
@@ -64,7 +72,8 @@ const MENU_ITEMS = [
     desc: 'Cola, orange, citron ou bissap frais. Verre 50 cl.',
     price: '700 FCFA',
     veg: true,
-    spicy: false
+    spicy: false,
+    img: ''
   },
   {
     name: 'Milkshake',
@@ -73,7 +82,8 @@ const MENU_ITEMS = [
     desc: 'Vanille, chocolat ou fraise, servi bien frais.',
     price: '1 000 FCFA',
     veg: true,
-    spicy: false
+    spicy: false,
+    img: ''
   },
   {
     name: 'Cookie Chocolat',
@@ -82,7 +92,8 @@ const MENU_ITEMS = [
     desc: 'Grand cookie tiède aux pépites de chocolat et noix.',
     price: '1 500 FCFA',
     veg: true,
-    spicy: false
+    spicy: false,
+    img: ''
   },
   {
     name: 'Coupe Glacée',
@@ -91,7 +102,8 @@ const MENU_ITEMS = [
     desc: 'Glace vanille, coulis de chocolat et chantilly.',
     price: '1 500 FCFA',
     veg: true,
-    spicy: false
+    spicy: false,
+    img: ''
   }
 ];
 
@@ -136,6 +148,7 @@ const FORMULES_DATA = [
 
 const ATTRACTIONS_DATA = [
   {
+    num: '01',
     id: 'babyfoot',
     name: 'Baby-foot',
     detail: 'Parties rapides entre amis ou en double',
@@ -145,6 +158,7 @@ const ATTRACTIONS_DATA = [
     tbc: true
   },
   {
+    num: '02',
     id: 'airhockey',
     name: 'Air hockey',
     detail: 'Table à palet glissant sur coussin d’air',
@@ -154,6 +168,7 @@ const ATTRACTIONS_DATA = [
     tbc: true
   },
   {
+    num: '03',
     id: 'ps5',
     name: 'PlayStation 5',
     detail: 'Postes standards + 2 postes PS5 Pro',
@@ -163,6 +178,7 @@ const ATTRACTIONS_DATA = [
     tbc: false
   },
   {
+    num: '04',
     id: 'xbox',
     name: 'Xbox Series X',
     detail: 'Catalogue Game Pass inclus',
@@ -172,6 +188,7 @@ const ATTRACTIONS_DATA = [
     tbc: false
   },
   {
+    num: '05',
     id: 'ps4',
     name: 'PS4 / PS4 Pro',
     detail: 'Matchs de foot et jeux de combat',
@@ -181,6 +198,7 @@ const ATTRACTIONS_DATA = [
     tbc: false
   },
   {
+    num: '06',
     id: 'ps3',
     name: 'PS3',
     detail: 'Classiques et parties rétro',
@@ -203,14 +221,14 @@ const EVENTS_DATA = [
     day: '27',
     month: 'Déc',
     title: 'Soirée Air Hockey',
-    desc: '1 contre 1 en 7 points · Ambiance ouverte à tous · Boissons offertes au podium',
+    desc: '1 contre 1 en 7 points · Ouvert à tous · Boissons offertes au podium',
     modalLabel: 'Soirée Air Hockey'
   },
   {
     day: '03',
     month: 'Jan',
     title: 'Coupe FC 25 sur PlayStation',
-    desc: '16 joueurs · Élimination directe · Récompense 50 000 FCFA',
+    desc: '16 joueurs · Élimination directe · Récompense 50 000 FCFA (à confirmer)',
     modalLabel: 'Coupe FC 25'
   },
   {
@@ -231,14 +249,14 @@ const RANKING_DATA = [
 ];
 
 const PHOTOS_DATA = [
-  { num: '01', label: 'Photo : La salle principale et les tables de jeu' },
-  { num: '02', label: 'Photo : Burger maison et frites' },
-  { num: '03', label: 'Photo : Table de baby-foot' },
-  { num: '04', label: 'Photo : Table d’air hockey' },
-  { num: '05', label: 'Photo : Espace PlayStation et Xbox' },
-  { num: '06', label: 'Photo : Tacos et boissons fraîches' },
-  { num: '07', label: 'Photo : Soirée tournoi du vendredi' },
-  { num: '08', label: 'Photo : Coin repas entre amis' }
+  { num: '01', label: 'Photo : La salle principale et les tables de jeu', img: '' },
+  { num: '02', label: 'Photo : Burger maison et frites', img: '' },
+  { num: '03', label: 'Photo : Table de baby-foot', img: '' },
+  { num: '04', label: 'Photo : Table d’air hockey', img: '' },
+  { num: '05', label: 'Photo : Espace PlayStation et Xbox', img: '' },
+  { num: '06', label: 'Photo : Tacos et boissons fraîches', img: '' },
+  { num: '07', label: 'Photo : Soirée tournoi du vendredi', img: '' },
+  { num: '08', label: 'Photo : Coin repas entre amis', img: '' }
 ];
 
 /* ==========================================================================
@@ -250,18 +268,16 @@ function updateOpenStatus() {
   if (!badge || !textEl) return;
 
   const now = new Date();
-  const day = now.getDay(); // 0 = Dim, 1 = Lun ... 6 = Sam
+  const day = now.getDay();
   const hour = now.getHours() + now.getMinutes() / 60;
 
   let isOpen = false;
 
-  // Lun–Jeu : 12h–23h | Ven–Sam : 12h–01h (lendemain) | Dim : 14h–22h
   if (day >= 1 && day <= 4) {
     isOpen = hour >= 12 && hour < 23;
   } else if (day === 5 || day === 6) {
     isOpen = hour >= 12 || hour < 1;
   } else if (day === 0) {
-    // Dimanche : ouvert jusqu'à 01h du samedi soir OU 14h–22h
     isOpen = hour < 1 || (hour >= 14 && hour < 22);
   }
 
@@ -273,12 +289,29 @@ function updateOpenStatus() {
 /* ==========================================================================
    RENDU DES LISTES DE DONNÉES
    ========================================================================== */
+function renderPhotoFrame(item, index) {
+  const tiltClass = index % 2 === 0 ? 'tilt-left' : 'tilt-right';
+  const altText = item.name || item.label || 'Photo OBÉLIX';
+  const placeholder = item.name ? `Photo : ${item.name}` : item.label;
+
+  return `
+    <div class="photo-frame ${tiltClass}">
+      <span class="frame-logo-corner" aria-hidden="true"></span>
+      ${item.img
+        ? `<img src="${item.img}" alt="${altText}" loading="lazy" />`
+        : `<span class="photo-placeholder-text">${placeholder}</span>`
+      }
+    </div>
+  `;
+}
+
 function renderMenu() {
   const container = document.getElementById('menuList');
   if (!container) return;
 
-  container.innerHTML = MENU_ITEMS.map(item => `
+  container.innerHTML = MENU_ITEMS.map((item, idx) => `
     <article class="menu-row" data-cat="${item.cat}" data-veg="${item.veg ? '1' : '0'}" data-spicy="${item.spicy ? '1' : '0'}">
+      ${renderPhotoFrame(item, idx)}
       <div class="menu-row-main">
         <div class="menu-row-title">
           <h3>${item.name}</h3>
@@ -290,7 +323,7 @@ function renderMenu() {
       </div>
       <div class="menu-row-price">${item.price}</div>
       <div class="menu-row-action">
-        <button type="button" class="btn btn-outline-red btn-sm" onclick="openModal('order', '${item.name.replace(/'/g, "\\'")}')">Commander</button>
+        <button type="button" class="btn btn-outline-red btn-press btn-sm" onclick="openModal('order', '${item.name.replace(/'/g, "\\'")}')">Commander</button>
       </div>
     </article>
   `).join('') + '<p class="menu-empty hidden" id="menuEmpty">Aucun plat ne correspond à ces filtres.</p>';
@@ -312,7 +345,7 @@ function renderFormules() {
       </ul>
       <div class="formule-price">${f.price}</div>
       <div class="formule-action">
-        <button type="button" class="btn btn-primary btn-sm" onclick="scrollToResa('${f.defaultTarget}')">Choisir</button>
+        <button type="button" class="btn btn-primary btn-press btn-sm" onclick="scrollToResa('${f.defaultTarget}')">Choisir</button>
       </div>
     </article>
   `).join('');
@@ -323,19 +356,31 @@ function renderAttractions() {
   if (!tbody) return;
 
   tbody.innerHTML = ATTRACTIONS_DATA.map(a => `
-    <tr>
+    <tr data-attraction="${a.id}">
       <td>
+        <span class="row-num">${a.num}</span>
         <span class="attraction-name">${a.name}</span>
         <span class="attraction-sub">${a.detail}</span>
       </td>
-      <td>${a.equipment}</td>
+      <td>
+        ${a.equipment}${a.tbc ? ' <span class="tbc-note">(à confirmer)</span>' : ''}
+      </td>
       <td>${a.players}</td>
-      <td><strong>${a.price}</strong></td>
+      <td>
+        <strong>${a.price}</strong>${a.tbc ? ' <span class="tbc-note">(à confirmer)</span>' : ''}
+      </td>
       <td class="col-action">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="scrollToResa('${a.id}')">Réserver</button>
+        <button type="button" class="btn btn-secondary btn-press btn-sm" onclick="selectAttraction('${a.id}')">Réserver</button>
       </td>
     </tr>
   `).join('');
+}
+
+function selectAttraction(id) {
+  document.querySelectorAll('#attractionsBody tr').forEach(tr => {
+    tr.classList.toggle('is-highlighted', tr.dataset.attraction === id);
+  });
+  scrollToResa(id);
 }
 
 function renderEvents() {
@@ -354,7 +399,7 @@ function renderEvents() {
           <p>${ev.desc}</p>
         </div>
         <div class="event-action">
-          <button type="button" class="btn btn-primary btn-sm" onclick="openModal('event', '${ev.modalLabel.replace(/'/g, "\\'")}')">S’inscrire</button>
+          <button type="button" class="btn btn-primary btn-press btn-sm" onclick="openModal('event', '${ev.modalLabel.replace(/'/g, "\\'")}')">S’inscrire</button>
         </div>
       </article>
     `).join('');
@@ -375,13 +420,29 @@ function renderGallery() {
   const grid = document.getElementById('galleryGrid');
   if (!grid) return;
 
-  grid.innerHTML = PHOTOS_DATA.map(p => `
-    <button type="button" class="gallery-item" data-label="${p.label}">
-      <span class="gallery-num">${p.num}</span>
-      <span class="gallery-label">${p.label}</span>
-      <span class="gallery-action">Agrandir</span>
+  grid.innerHTML = PHOTOS_DATA.map((p, idx) => `
+    <button type="button" class="gallery-card" data-label="${p.label}" data-img="${p.img}">
+      ${renderPhotoFrame(p, idx)}
+      <span class="gallery-caption">
+        <span class="gallery-num">${p.num}</span>
+        <span class="gallery-action">Agrandir</span>
+      </span>
     </button>
   `).join('');
+}
+
+/* ==========================================================================
+   COMPTEUR FUN INTERACTIF (ZONE JEUX)
+   ========================================================================== */
+const defiBtn = document.getElementById('defiBtn');
+const defiCounter = document.getElementById('defiCounter');
+
+if (defiBtn && defiCounter) {
+  let count = parseInt(defiCounter.textContent, 10) || 24;
+  defiBtn.addEventListener('click', () => {
+    count += 1;
+    defiCounter.textContent = String(count);
+  });
 }
 
 /* ==========================================================================
@@ -416,12 +477,12 @@ if (burger && mobileMenu) {
 /* ==========================================================================
    LIEN ACTIF AU SCROLL
    ========================================================================== */
-const sections = document.querySelectorAll('section[id]');
+const trackedSections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
 
 function updateActiveNav() {
   let current = '';
-  sections.forEach(sec => {
+  trackedSections.forEach(sec => {
     const top = sec.offsetTop - 110;
     if (window.scrollY >= top) current = sec.getAttribute('id');
   });
@@ -565,16 +626,27 @@ function scrollToResa(choiceVal) {
    LIGHTBOX PHOTOS
    ========================================================================== */
 const lightbox = document.getElementById('lightbox');
-const lightboxText = document.getElementById('lightboxText');
+const lightboxFrame = document.getElementById('lightboxFrame');
 const lightboxCaption = document.getElementById('lightboxCaption');
 const lightboxClose = document.getElementById('lightboxClose');
 
 function initLightbox() {
-  document.querySelectorAll('.gallery-item').forEach(item => {
-    item.addEventListener('click', () => {
-      const label = item.dataset.label || 'Photo OBÉLIX';
-      if (lightboxText) lightboxText.textContent = label;
-      if (lightboxCaption) lightboxCaption.textContent = 'Emplacement réservé pour la vraie photo.';
+  document.querySelectorAll('.gallery-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const label = card.dataset.label || 'Photo OBÉLIX';
+      const img = card.dataset.img || '';
+      if (lightboxFrame) {
+        lightboxFrame.innerHTML = `
+          <span class="frame-logo-corner" aria-hidden="true"></span>
+          ${img
+            ? `<img src="${img}" alt="${label}" />`
+            : `<span id="lightboxText">${label}</span>`
+          }
+        `;
+      }
+      if (lightboxCaption) {
+        lightboxCaption.textContent = img ? label : 'Emplacement réservé pour la vraie photo.';
+      }
       if (lightbox) {
         lightbox.classList.add('open');
         document.body.style.overflow = 'hidden';

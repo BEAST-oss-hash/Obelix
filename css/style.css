@@ -4,10 +4,11 @@
   --white: #FFFFFF;
   --black: #141414;
   --red: #D7261E;
+  --red-dark: #8E1510;
+  --placeholder-gray: #EAEAEA;
 
   --border-dark: rgba(20, 20, 20, 0.2);
-  --border-strong: #141414;
-  --border-light: rgba(255, 255, 255, 0.25);
+  --border-light: rgba(255, 255, 255, 0.22);
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'Instrument Sans', system-ui, sans-serif;
@@ -67,7 +68,7 @@ ol {
   outline-offset: 3px;
 }
 
-.section-dark :focus-visible,
+.zone-gaming :focus-visible,
 .footer :focus-visible {
   outline-color: var(--white);
 }
@@ -79,8 +80,12 @@ ol {
 }
 
 .section {
-  padding: 5.5rem 0;
+  padding: 5rem 0;
   border-bottom: 2px solid var(--black);
+}
+
+.section-before-gaming {
+  border-bottom: none;
 }
 
 .section-white {
@@ -93,55 +98,37 @@ ol {
   color: var(--black);
 }
 
-.section-dark {
-  background: var(--black);
-  color: var(--white);
-}
-
 .section-head {
-  margin-bottom: 2.75rem;
+  margin-bottom: 2.5rem;
   max-width: 680px;
 }
 
 .section-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
+  display: inline-block;
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
-/* Petit motif O répété avec sobriété */
-.o-motif {
-  display: inline-block;
-  width: 0.9rem;
-  height: 0.9rem;
-  border: 2.5px solid var(--red);
-  border-radius: 3px;
-  transform: rotate(-15deg);
-  flex-shrink: 0;
-}
-
-.o-motif-light {
-  border-color: var(--red);
+.kicker-red {
+  color: var(--red);
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.8vw, 3.25rem);
+  font-size: clamp(2.05rem, 4.6vw, 3.15rem);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.025em;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.8rem;
 }
 
 .section-sub {
   font-size: 1.02rem;
   max-width: 56ch;
-  opacity: 0.85;
+  opacity: 0.86;
 }
 
 /* ========== BOUTONS ========== */
@@ -156,7 +143,7 @@ ol {
   font-size: 0.95rem;
   border-radius: var(--radius-sm);
   border: 2px solid var(--black);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
 }
 
 .btn-primary {
@@ -171,6 +158,12 @@ ol {
   color: var(--white);
 }
 
+.zone-gaming .btn-primary:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--black);
+}
+
 .btn-secondary {
   background: transparent;
   border-color: var(--black);
@@ -180,6 +173,16 @@ ol {
 .btn-secondary:hover {
   background: var(--black);
   color: var(--white);
+}
+
+.zone-gaming .btn-secondary {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.zone-gaming .btn-secondary:hover {
+  background: var(--white);
+  color: var(--black);
 }
 
 .btn-outline-red {
@@ -194,14 +197,9 @@ ol {
   color: var(--white);
 }
 
-.section-dark .btn-secondary {
-  border-color: var(--white);
-  color: var(--white);
-}
-
-.section-dark .btn-secondary:hover {
-  background: var(--white);
-  color: var(--black);
+/* Interaction fun : bouton qui s'enfonce au clic */
+.btn-press:active {
+  transform: translateY(2px);
 }
 
 .btn-sm {
@@ -211,6 +209,87 @@ ol {
 
 .btn-full {
   width: 100%;
+}
+
+/* ========== LOGO FLUIDE ANIMÉ (UNIQUE DÉGRADÉ DU SITE) ========== */
+@keyframes obelixFluid {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes obelixBlobOne {
+  0%, 100% {
+    transform: translate(-15%, -10%) scale(1);
+  }
+  50% {
+    transform: translate(35%, 25%) scale(1.2);
+  }
+}
+
+@keyframes obelixBlobTwo {
+  0%, 100% {
+    transform: translate(30%, 30%) scale(1.1);
+  }
+  50% {
+    transform: translate(-20%, -15%) scale(0.95);
+  }
+}
+
+.logo-fluid {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, var(--red), var(--red-dark), var(--beige), var(--black), var(--red));
+  background-size: 340% 340%;
+  animation: obelixFluid 7.5s ease-in-out infinite;
+}
+
+.logo-fluid::before,
+.logo-fluid::after {
+  content: '';
+  position: absolute;
+  width: 65%;
+  height: 65%;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.logo-fluid::before {
+  background: var(--beige);
+  top: -15%;
+  left: -15%;
+  animation: obelixBlobOne 8s ease-in-out infinite;
+}
+
+.logo-fluid::after {
+  background: var(--black);
+  bottom: -15%;
+  right: -15%;
+  animation: obelixBlobTwo 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-fluid,
+  .logo-fluid::before,
+  .logo-fluid::after {
+    animation: none;
+  }
+  .logo-fluid {
+    background: var(--red);
+  }
+  .logo-fluid::before,
+  .logo-fluid::after {
+    display: none;
+  }
 }
 
 /* ========== NAVBAR ========== */
@@ -237,11 +316,10 @@ ol {
   gap: 1rem;
 }
 
-/* Logo OBÉLIX : O carré aux coins arrondis, incliné ~15°, contour rouge épais */
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.12rem;
+  gap: 0.14rem;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.55rem;
@@ -249,15 +327,35 @@ ol {
   color: var(--black);
 }
 
+/* Le O du logo : carré aux coins arrondis, incliné ~15°, mélange de couleurs interne */
 .logo-o {
-  display: inline-block;
-  width: 0.92em;
-  height: 0.92em;
-  border: 4px solid var(--red);
-  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.96em;
+  height: 0.96em;
+  border: 2.5px solid var(--red);
+  border-radius: 6px;
   transform: rotate(-15deg);
   margin-right: 0.14em;
   flex-shrink: 0;
+}
+
+.logo-o-hole {
+  position: relative;
+  z-index: 1;
+  width: 44%;
+  height: 44%;
+  background: var(--white);
+  border-radius: 2px;
+}
+
+.navbar.scrolled .logo-o-hole {
+  background: var(--beige);
+}
+
+.footer-hole {
+  background: var(--black);
 }
 
 .nav-links {
@@ -460,7 +558,7 @@ ol {
   font-weight: 500;
 }
 
-/* Cadre photo principal reprenant le "O" incliné à 15° */
+/* Cadre photo principal reprenant le "O" animé incliné à 15° */
 .hero-visual {
   position: relative;
   display: flex;
@@ -473,23 +571,34 @@ ol {
   width: 100%;
   max-width: 340px;
   aspect-ratio: 1;
-  border: 10px solid var(--red);
+  border: 3px solid var(--red);
   border-radius: 26px;
-  background: var(--beige);
   transform: rotate(-15deg);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 14px;
 }
 
 .hero-frame-inner {
-  transform: rotate(15deg);
-  text-align: center;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: var(--beige);
+  border: 2px solid var(--black);
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
   align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.hero-frame-inner > * {
+  transform: rotate(15deg);
 }
 
 .photo-tag {
@@ -507,7 +616,6 @@ ol {
   color: var(--red);
 }
 
-/* Tampon rouge style affiche */
 .hero-stamp {
   position: absolute;
   bottom: 0.4rem;
@@ -521,6 +629,7 @@ ol {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  z-index: 2;
 }
 
 .hero-stamp span {
@@ -535,7 +644,62 @@ ol {
   font-weight: 800;
 }
 
-/* ========== 2. LA CARTE (LIGNES IMPRIMÉES) ========== */
+/* ========== CADRE PHOTO UNIQUE (PLATS & GALERIE) ========== */
+.photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: var(--placeholder-gray);
+  border: 6px solid var(--white);
+  box-shadow: 0 0 0 1.5px var(--black);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
+}
+
+.photo-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--black);
+  line-height: 1.3;
+  padding-right: 0.6rem;
+}
+
+/* Petit carré incliné du logo en rouge dans un coin */
+.frame-logo-corner {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--red);
+  border-radius: 3px;
+  background: var(--white);
+  transform: rotate(-15deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tilt-left {
+  transform: rotate(-1.4deg);
+}
+
+.tilt-right {
+  transform: rotate(1.3deg);
+}
+
+/* ========== 2. LA CARTE (CADRE 4:3 À GAUCHE + LIGNES) ========== */
 .menu-controls {
   display: flex;
   flex-wrap: wrap;
@@ -544,7 +708,6 @@ ol {
   gap: 1rem 2rem;
   padding-bottom: 1.5rem;
   border-bottom: 2px solid var(--black);
-  margin-bottom: 0.5rem;
 }
 
 .menu-tabs {
@@ -603,10 +766,10 @@ ol {
 
 .menu-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 152px 1fr auto auto;
   align-items: center;
-  gap: 1.25rem;
-  padding: 1.25rem 0;
+  gap: 1.5rem;
+  padding: 1.35rem 0;
   border-bottom: 1px solid var(--border-dark);
 }
 
@@ -623,12 +786,12 @@ ol {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.6rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
 }
 
 .menu-row-title h3 {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -656,14 +819,14 @@ ol {
 }
 
 .menu-row-desc {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   opacity: 0.85;
 }
 
 .menu-row-price {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -725,7 +888,111 @@ ol {
   white-space: nowrap;
 }
 
-/* ========== 4. LES ATTRACTIONS ========== */
+/* ========== TRANSITION TICKET DÉCHIRÉ ========== */
+.zone-divider {
+  background: var(--black);
+  color: var(--beige);
+  border-top: 3px dashed var(--red);
+  border-bottom: 1px dashed var(--border-light);
+  padding: 0.85rem 0;
+}
+
+.zone-divider-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ticket-cut-code {
+  color: var(--red);
+}
+
+/* ==========================================================================
+   ZONE 2 : GAMING ET FUN (Grand bloc noir #141414)
+   ========================================================================== */
+.zone-gaming {
+  background: var(--black);
+  color: var(--white);
+  border-bottom: 2px solid var(--black);
+}
+
+.gaming-block {
+  padding: 5rem 0;
+}
+
+.gaming-rule {
+  border: none;
+  border-top: 1px dashed var(--border-light);
+}
+
+.gaming-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2.75rem;
+}
+
+.gaming-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 5.6vw, 4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.85rem;
+  color: var(--white);
+}
+
+/* Compteur interactif façon tableau de score */
+.arcade-counter-box {
+  border: 2px solid var(--red);
+  padding: 1.1rem 1.35rem;
+  background: var(--black);
+  min-width: 260px;
+}
+
+.counter-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--beige);
+  margin-bottom: 0.4rem;
+}
+
+.counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.counter-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--beige);
+  opacity: 0.78;
+}
+
+/* Tableau des attractions */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -746,16 +1013,29 @@ ol {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  padding: 1rem 1rem 1rem 0;
+  padding: 1rem;
   border-bottom: 2px solid var(--white);
   color: var(--beige);
 }
 
 .attractions-table td {
-  padding: 1.15rem 1rem 1.15rem 0;
-  border-bottom: 1px solid var(--border-light);
+  padding: 1.15rem 1rem;
+  border-bottom: 1px dashed var(--border-light);
   vertical-align: middle;
   font-size: 0.96rem;
+  transition: background-color 0.12s ease;
+}
+
+.attractions-table tbody tr {
+  border-left: 4px solid transparent;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+/* Surbrillance au survol ou sélection */
+.attractions-table tbody tr:hover,
+.attractions-table tbody tr.is-highlighted {
+  background: rgba(215, 38, 30, 0.16);
+  border-left-color: var(--red);
 }
 
 .attractions-table tr:last-child td {
@@ -764,18 +1044,33 @@ ol {
 
 .attractions-table .col-action {
   text-align: right;
-  padding-right: 0;
+}
+
+.row-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--red);
+  margin-right: 0.55rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .attraction-name {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  display: block;
+  display: inline;
 }
 
 .attraction-sub {
+  display: block;
   font-size: 0.85rem;
+  color: var(--beige);
+  opacity: 0.85;
+  margin-top: 0.15rem;
+}
+
+.tbc-note {
+  font-size: 0.82rem;
   color: var(--beige);
   opacity: 0.85;
 }
@@ -787,17 +1082,43 @@ ol {
   align-items: start;
 }
 
-.tarifs-consoles h3,
-.games-box h3 {
+.arcade-ticket {
+  border: 2px solid var(--white);
+  padding: 1.5rem;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.arcade-ticket h3,
+.games-box h3,
+.ranking-box h3 {
   font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 800;
-  margin-bottom: 1.1rem;
-  color: var(--beige);
+  color: var(--white);
+}
+
+.red-stamp {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  flex-shrink: 0;
 }
 
 .tarif-lines {
-  border-top: 1px solid var(--border-light);
+  border-top: 1px dashed var(--border-light);
 }
 
 .tarif-lines div {
@@ -806,7 +1127,11 @@ ol {
   align-items: baseline;
   gap: 1rem;
   padding: 0.85rem 0;
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.tarif-lines div:last-child {
+  border-bottom: none;
 }
 
 .tarif-lines dt {
@@ -816,7 +1141,8 @@ ol {
 .tarif-lines dd {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  color: var(--beige);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -842,12 +1168,12 @@ ol {
 .ambiance-note {
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px dashed var(--border-light);
   color: var(--beige);
   font-size: 0.94rem;
 }
 
-/* ========== 5. RÉSERVATION ========== */
+/* ========== 5. RÉSERVATION (DANS ZONE JEUX) ========== */
 .resa-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -857,7 +1183,8 @@ ol {
 
 .resa-form {
   background: var(--white);
-  border: 2px solid var(--black);
+  color: var(--black);
+  border: 3px solid var(--red);
   padding: 2rem;
 }
 
@@ -867,7 +1194,7 @@ ol {
 
 .form-group label {
   display: block;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -909,8 +1236,14 @@ ol {
   gap: 1rem;
 }
 
+.resa-form .btn-primary:hover {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
 .resa-info {
-  border-top: 2px solid var(--black);
+  border-top: 2px solid var(--white);
   padding-top: 1.5rem;
 }
 
@@ -919,6 +1252,7 @@ ol {
   font-size: 1.35rem;
   font-weight: 800;
   margin-bottom: 1rem;
+  color: var(--beige);
 }
 
 .bullet-lines {
@@ -926,8 +1260,8 @@ ol {
 }
 
 .bullet-lines li {
-  padding: 0.55rem 0 0.55rem 1.25rem;
-  border-bottom: 1px solid var(--border-dark);
+  padding: 0.6rem 0 0.6rem 1.25rem;
+  border-bottom: 1px dashed var(--border-light);
   position: relative;
   font-size: 0.95rem;
 }
@@ -936,7 +1270,7 @@ ol {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.95rem;
+  top: 0.98rem;
   width: 7px;
   height: 7px;
   background: var(--red);
@@ -948,6 +1282,7 @@ ol {
   padding: 1.5rem;
   border: 2px solid var(--red);
   background: var(--beige);
+  color: var(--black);
 }
 
 .success-msg.show {
@@ -967,7 +1302,17 @@ ol {
   font-size: 0.95rem;
 }
 
-/* ========== 6. TOURNOIS ET SOIRÉES ========== */
+.success-msg .btn-secondary {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.success-msg .btn-secondary:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* ========== 6. TOURNOIS ET SOIRÉES (DANS ZONE JEUX) ========== */
 .events-grid {
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
@@ -976,7 +1321,7 @@ ol {
 }
 
 .event-list {
-  border-top: 2px solid var(--black);
+  border-top: 2px solid var(--white);
 }
 
 .event-row {
@@ -985,22 +1330,23 @@ ol {
   align-items: center;
   gap: 1.25rem;
   padding: 1.35rem 0;
-  border-bottom: 2px solid var(--black);
+  border-bottom: 1px dashed var(--border-light);
 }
 
 .event-date {
-  border: 2px solid var(--black);
+  border: 2px solid var(--white);
   padding: 0.55rem 0.4rem;
   text-align: center;
-  background: var(--beige);
+  background: var(--black);
 }
 
 .event-date .day {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.6rem;
   font-weight: 800;
   line-height: 1;
+  color: var(--white);
 }
 
 .event-date .month {
@@ -1015,46 +1361,40 @@ ol {
 
 .event-body h4 {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 800;
   margin-bottom: 0.25rem;
 }
 
 .event-body p {
   font-size: 0.92rem;
-  opacity: 0.85;
+  color: var(--beige);
 }
 
 .ranking-box {
-  border: 2px solid var(--black);
-  background: var(--beige);
+  border: 2px solid var(--white);
+  background: var(--black);
   padding: 1.6rem;
-}
-
-.ranking-box h3 {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  margin-bottom: 0.3rem;
 }
 
 .ranking-note {
   font-size: 0.85rem;
-  opacity: 0.75;
+  color: var(--beige);
+  opacity: 0.85;
   margin-bottom: 1.15rem;
 }
 
 .ranking-list {
-  border-top: 2px solid var(--black);
+  border-top: 2px solid var(--white);
 }
 
 .rank-item {
   display: grid;
-  grid-template-columns: 36px 1fr auto;
+  grid-template-columns: 38px 1fr auto;
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 1px dashed var(--border-light);
 }
 
 .rank-item:last-child {
@@ -1064,7 +1404,7 @@ ol {
 .rank-pos {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--red);
   font-variant-numeric: tabular-nums;
 }
@@ -1075,62 +1415,49 @@ ol {
 
 .rank-pts {
   font-weight: 700;
+  color: var(--beige);
   font-variant-numeric: tabular-nums;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
-/* ========== 7. PHOTOS ========== */
+/* ========== 7. PHOTOS (MÊME CADRE 4:3 UNIQUE) ========== */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
-.gallery-item {
-  aspect-ratio: 4 / 3;
-  border: 2px solid var(--black);
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--white);
-  padding: 1rem;
+.gallery-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
+  gap: 0.6rem;
   text-align: left;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
-.gallery-item:first-child {
-  grid-column: span 2;
-  aspect-ratio: 2 / 1;
+.gallery-card:hover {
+  transform: translateY(-2px);
 }
 
-.gallery-item:hover {
-  background: var(--black);
-  color: var(--white);
+.gallery-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .gallery-num {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.85rem;
   color: var(--red);
 }
 
-.gallery-label {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.25;
-}
-
 .gallery-action {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 /* Lightbox */
@@ -1156,7 +1483,7 @@ ol {
 .lightbox-dialog {
   background: var(--white);
   border: 2px solid var(--black);
-  border-radius: 16px;
+  border-radius: 8px;
   width: min(640px, 100%);
   padding: 1.5rem;
   position: relative;
@@ -1176,6 +1503,7 @@ ol {
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 3;
 }
 
 .lightbox-close:hover {
@@ -1185,23 +1513,32 @@ ol {
 }
 
 .lightbox-frame {
-  aspect-ratio: 16 / 10;
-  background: var(--beige);
-  border: 2px dashed var(--black);
-  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+  background: var(--placeholder-gray);
+  border: 6px solid var(--white);
+  box-shadow: 0 0 0 1.5px var(--black);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
   text-align: center;
-  margin-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.lightbox-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .lightbox-frame span {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
 }
 
 .lightbox-caption {
@@ -1527,17 +1864,14 @@ ol {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .gallery-item:first-child {
-    grid-column: span 2;
-  }
-
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .section {
+  .section,
+  .gaming-block {
     padding: 3.75rem 0;
   }
 
@@ -1547,12 +1881,17 @@ ol {
     grid-template-columns: 1fr;
   }
 
+  /* Sur mobile, la photo du plat passe au-dessus du texte */
   .menu-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .menu-row .photo-frame {
+    max-width: 280px;
   }
 
   .menu-row-action {
-    grid-column: 1 / -1;
     justify-self: start;
   }
 
@@ -1576,10 +1915,5 @@ ol {
 
   .gallery-grid {
     grid-template-columns: 1fr;
-  }
-
-  .gallery-item:first-child {
-    grid-column: span 1;
-    aspect-ratio: 4 / 3;
   }
 }
