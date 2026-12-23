@@ -1,0 +1,173 @@
+/* ==========================================================================
+   AMBIANCE DE FOND : CHAMPS DE COULEUR LENTS (TRANSFORM + OPACITY UNIQUEMENT)
+   - Page accueil / réservation / infos : mélange équilibré (rouge, bleu, vert)
+   - Page fast-food : dominante rouge (~60 %), touches vert et bleu
+   - Page jeux : dominante bleu et vert (~70 %), touches rouge
+   ========================================================================== */
+
+.ambiance-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambiance-bg::before,
+.ambiance-bg::after,
+.amb-spot {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Tache 1 */
+.ambiance-bg::before {
+  width: 62vw;
+  height: 62vw;
+  max-width: 780px;
+  max-height: 780px;
+  top: -18%;
+  left: -12%;
+  animation: ambDrift1 19s ease-in-out infinite;
+}
+
+/* Tache 2 */
+.ambiance-bg::after {
+  width: 58vw;
+  height: 58vw;
+  max-width: 720px;
+  max-height: 720px;
+  bottom: -20%;
+  right: -10%;
+  animation: ambDrift2 23s ease-in-out infinite;
+}
+
+/* Tache 3 (masquée sur mobile) */
+.amb-spot-3 {
+  width: 48vw;
+  height: 48vw;
+  max-width: 600px;
+  max-height: 600px;
+  top: 28%;
+  right: 8%;
+  animation: ambDrift3 17s ease-in-out infinite;
+}
+
+/* Tache 4 (masquée sur mobile) */
+.amb-spot-4 {
+  width: 44vw;
+  height: 44vw;
+  max-width: 560px;
+  max-height: 560px;
+  bottom: 12%;
+  left: 14%;
+  animation: ambDrift4 21s ease-in-out infinite;
+}
+
+/* ===== THÈME ACCUEIL / RÉSERVATION / INFOS (ÉQUILIBRÉ) ===== */
+body[data-theme="home"] .ambiance-bg::before {
+  background: radial-gradient(circle, rgba(215, 38, 30, 0.24) 0%, rgba(215, 38, 30, 0) 70%);
+}
+body[data-theme="home"] .ambiance-bg::after {
+  background: radial-gradient(circle, rgba(31, 95, 191, 0.22) 0%, rgba(31, 95, 191, 0) 70%);
+}
+body[data-theme="home"] .amb-spot-3 {
+  background: radial-gradient(circle, rgba(30, 158, 90, 0.2) 0%, rgba(30, 158, 90, 0) 70%);
+}
+body[data-theme="home"] .amb-spot-4 {
+  background: radial-gradient(circle, rgba(215, 38, 30, 0.16) 0%, rgba(215, 38, 30, 0) 70%);
+}
+
+/* ===== THÈME FAST-FOOD (DOMINANTE ROUGE ~60 %) ===== */
+body[data-theme="fast-food"] .ambiance-bg::before {
+  background: radial-gradient(circle, rgba(215, 38, 30, 0.30) 0%, rgba(215, 38, 30, 0) 70%);
+}
+body[data-theme="fast-food"] .ambiance-bg::after {
+  background: radial-gradient(circle, rgba(215, 38, 30, 0.24) 0%, rgba(215, 38, 30, 0) 70%);
+}
+body[data-theme="fast-food"] .amb-spot-3 {
+  background: radial-gradient(circle, rgba(30, 158, 90, 0.18) 0%, rgba(30, 158, 90, 0) 70%);
+}
+body[data-theme="fast-food"] .amb-spot-4 {
+  background: radial-gradient(circle, rgba(31, 95, 191, 0.16) 0%, rgba(31, 95, 191, 0) 70%);
+}
+
+/* ===== THÈME JEUX (DOMINANTE BLEU & VERT ~70 %) ===== */
+body[data-theme="jeux"] .ambiance-bg::before {
+  background: radial-gradient(circle, rgba(31, 95, 191, 0.28) 0%, rgba(31, 95, 191, 0) 70%);
+}
+body[data-theme="jeux"] .ambiance-bg::after {
+  background: radial-gradient(circle, rgba(30, 158, 90, 0.26) 0%, rgba(30, 158, 90, 0) 70%);
+}
+body[data-theme="jeux"] .amb-spot-3 {
+  background: radial-gradient(circle, rgba(31, 95, 191, 0.2) 0%, rgba(31, 95, 191, 0) 70%);
+}
+body[data-theme="jeux"] .amb-spot-4 {
+  background: radial-gradient(circle, rgba(215, 38, 30, 0.2) 0%, rgba(215, 38, 30, 0) 70%);
+}
+
+/* Mouvements doux et non synchronisés (transform + opacity uniquement) */
+@keyframes ambDrift1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(10%, 8%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes ambDrift2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-12%, -9%, 0) scale(0.96);
+    opacity: 0.7;
+  }
+}
+
+@keyframes ambDrift3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(-9%, 11%, 0) scale(1.1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ambDrift4 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(11%, -7%, 0) scale(0.94);
+    opacity: 0.95;
+  }
+}
+
+/* Sur mobile : réduire les taches d'ambiance à 2 */
+@media (max-width: 768px) {
+  .amb-spot-3,
+  .amb-spot-4 {
+    display: none;
+  }
+}
+
+/* Accessibilité : ambiance fixe */
+@media (prefers-reduced-motion: reduce) {
+  .ambiance-bg::before,
+  .ambiance-bg::after,
+  .amb-spot-3,
+  .amb-spot-4 {
+    animation: none;
+  }
+}

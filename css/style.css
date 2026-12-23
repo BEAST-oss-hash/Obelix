@@ -1,16 +1,22 @@
-/* ========== VARIABLES & PALETTE STRICTE ========== */
+/* ========== VARIABLES & PALETTE OBÉLIX ========== */
 :root {
-  --beige: #E9E1D3;
-  --white: #FFFFFF;
-  --black: #141414;
-  --red: #D7261E;
-  --red-dark: #8E1510;
-  --placeholder-gray: #EAEAEA;
+  --bg: #14161C;
+  --surface: #1D2028;
+  --surface-alt: #242833;
+  --text: #F4F5F7;
+  --text-muted: #B8BDC9;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.28);
 
-  --border-dark: rgba(20, 20, 20, 0.2);
-  --border-light: rgba(255, 255, 255, 0.22);
+  --white: #FFFFFF;
+  --red: #D7261E;
+  --mix-blue: #1F5FBF;
+  --mix-green: #1E9E5A;
+  --placeholder-gray: #EAEAEA;
+  --placeholder-text: #14161C;
 
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-hero: 'Archivo Black', 'Bricolage Grotesque', system-ui, sans-serif;
   --font-body: 'Instrument Sans', system-ui, sans-serif;
 
   --nav-h: 72px;
@@ -32,11 +38,19 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: var(--white);
-  color: var(--black);
+  background: var(--bg);
+  color: var(--text);
   line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+main,
+.navbar,
+.footer {
+  position: relative;
+  z-index: 1;
 }
 
 img {
@@ -62,73 +76,62 @@ ol {
   list-style: none;
 }
 
-/* Focus clavier bien visible */
 :focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--white);
   outline-offset: 3px;
 }
 
-.zone-gaming :focus-visible,
-.footer :focus-visible {
-  outline-color: var(--white);
-}
-
-/* ========== CONTENEURS & SECTIONS ========== */
+/* ========== CONTENEURS & SURFACES UNIES ========== */
 .container {
   width: min(1160px, 92%);
   margin-inline: auto;
 }
 
 .section {
-  padding: 5rem 0;
-  border-bottom: 2px solid var(--black);
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.section-before-gaming {
-  border-bottom: none;
+.page-hero {
+  padding: calc(var(--nav-h) + 3.25rem) 0 3.25rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.section-white {
-  background: var(--white);
-  color: var(--black);
-}
-
-.section-beige {
-  background: var(--beige);
-  color: var(--black);
+.surface-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
 }
 
 .section-head {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
   max-width: 680px;
 }
 
 .section-kicker {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  margin-bottom: 0.65rem;
-}
-
-.kicker-red {
   color: var(--red);
+  margin-bottom: 0.65rem;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2.05rem, 4.6vw, 3.15rem);
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
   font-weight: 800;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.025em;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.75rem;
+  color: var(--white);
 }
 
 .section-sub {
   font-size: 1.02rem;
-  max-width: 56ch;
-  opacity: 0.86;
+  max-width: 58ch;
+  color: var(--text-muted);
 }
 
 /* ========== BOUTONS ========== */
@@ -137,12 +140,12 @@ ol {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.55rem;
+  padding: 0.85rem 1.5rem;
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.95rem;
   border-radius: var(--radius-sm);
-  border: 2px solid var(--black);
+  border: 2px solid var(--white);
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
 }
 
@@ -153,42 +156,27 @@ ol {
 }
 
 .btn-primary:hover {
-  background: var(--black);
-  border-color: var(--black);
-  color: var(--white);
-}
-
-.zone-gaming .btn-primary:hover {
   background: var(--white);
   border-color: var(--white);
-  color: var(--black);
+  color: var(--bg);
 }
 
 .btn-secondary {
-  background: transparent;
-  border-color: var(--black);
-  color: var(--black);
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--white);
 }
 
 .btn-secondary:hover {
-  background: var(--black);
-  color: var(--white);
-}
-
-.zone-gaming .btn-secondary {
-  border-color: var(--white);
-  color: var(--white);
-}
-
-.zone-gaming .btn-secondary:hover {
   background: var(--white);
-  color: var(--black);
+  border-color: var(--white);
+  color: var(--bg);
 }
 
 .btn-outline-red {
-  background: transparent;
+  background: var(--surface);
   border-color: var(--red);
-  color: var(--red);
+  color: var(--white);
 }
 
 .btn-outline-red:hover {
@@ -197,13 +185,12 @@ ol {
   color: var(--white);
 }
 
-/* Interaction fun : bouton qui s'enfonce au clic */
 .btn-press:active {
   transform: translateY(2px);
 }
 
 .btn-sm {
-  padding: 0.55rem 1.1rem;
+  padding: 0.52rem 1.05rem;
   font-size: 0.88rem;
 }
 
@@ -211,7 +198,7 @@ ol {
   width: 100%;
 }
 
-/* ========== LOGO FLUIDE ANIMÉ (UNIQUE DÉGRADÉ DU SITE) ========== */
+/* ========== LOGO FLUIDE ANIMÉ (50% ROUGE, 25% BLEU, 25% VERT, REFLETS BLANCS) ========== */
 @keyframes obelixFluid {
   0% {
     background-position: 0% 50%;
@@ -245,7 +232,16 @@ ol {
 .logo-fluid {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(125deg, var(--red), var(--red-dark), var(--beige), var(--black), var(--red));
+  background: linear-gradient(
+    125deg,
+    var(--red) 0%,
+    var(--red) 28%,
+    var(--mix-blue) 46%,
+    var(--white) 52%,
+    var(--mix-green) 64%,
+    var(--red) 82%,
+    var(--red) 100%
+  );
   background-size: 340% 340%;
   animation: obelixFluid 7.5s ease-in-out infinite;
 }
@@ -254,24 +250,24 @@ ol {
 .logo-fluid::after {
   content: '';
   position: absolute;
-  width: 65%;
-  height: 65%;
+  width: 58%;
+  height: 58%;
   border-radius: 50%;
   filter: blur(8px);
-  opacity: 0.72;
+  opacity: 0.65;
   pointer-events: none;
   z-index: 0;
 }
 
 .logo-fluid::before {
-  background: var(--beige);
+  background: var(--mix-blue);
   top: -15%;
   left: -15%;
   animation: obelixBlobOne 8s ease-in-out infinite;
 }
 
 .logo-fluid::after {
-  background: var(--black);
+  background: var(--mix-green);
   bottom: -15%;
   right: -15%;
   animation: obelixBlobTwo 6.5s ease-in-out infinite;
@@ -299,13 +295,13 @@ ol {
   left: 0;
   right: 0;
   height: var(--nav-h);
-  background: var(--white);
-  border-bottom: 2px solid var(--black);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   z-index: 1000;
 }
 
 .navbar.scrolled {
-  background: var(--beige);
+  background: var(--surface);
 }
 
 .nav-inner {
@@ -324,10 +320,9 @@ ol {
   font-weight: 800;
   font-size: 1.55rem;
   letter-spacing: 0.02em;
-  color: var(--black);
+  color: var(--white);
 }
 
-/* Le O du logo : carré aux coins arrondis, incliné ~15°, mélange de couleurs interne */
 .logo-o {
   display: inline-flex;
   align-items: center;
@@ -346,40 +341,40 @@ ol {
   z-index: 1;
   width: 44%;
   height: 44%;
-  background: var(--white);
+  background: var(--bg);
   border-radius: 2px;
 }
 
 .navbar.scrolled .logo-o-hole {
-  background: var(--beige);
+  background: var(--surface);
 }
 
 .footer-hole {
-  background: var(--black);
+  background: var(--bg);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 
 .nav-links a:not(.btn) {
-  padding: 0.45rem 0.7rem;
-  font-size: 0.9rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: var(--black);
+  color: var(--text-muted);
   border-bottom: 2px solid transparent;
 }
 
 .nav-links a:not(.btn):hover,
 .nav-links a:not(.btn).active {
+  color: var(--white);
   border-bottom-color: var(--red);
-  color: var(--red);
 }
 
 .nav-cta {
-  margin-left: 0.6rem;
+  margin-left: 0.65rem;
   padding: 0.5rem 1.15rem;
   font-size: 0.88rem;
 }
@@ -393,20 +388,21 @@ ol {
   width: 40px;
   height: 40px;
   padding: 6px;
-  border: 2px solid var(--black);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
+  background: var(--surface);
 }
 
 .burger span {
   display: block;
   width: 100%;
-  height: 2.5px;
-  background: var(--black);
+  height: 2px;
+  background: var(--white);
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .burger.open span:nth-child(1) {
-  transform: translateY(7.5px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .burger.open span:nth-child(2) {
@@ -414,18 +410,17 @@ ol {
 }
 
 .burger.open span:nth-child(3) {
-  transform: translateY(-7.5px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Menu mobile */
 .mobile-menu {
   position: fixed;
   top: var(--nav-h);
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--beige);
-  border-top: 2px solid var(--black);
+  background: var(--bg);
+  border-top: 1px solid var(--border);
   padding: 1.5rem 1.25rem 2.5rem;
   display: flex;
   flex-direction: column;
@@ -445,7 +440,12 @@ ol {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border);
+  color: var(--white);
+}
+
+.mobile-menu a.active:not(.btn) {
+  color: var(--red);
 }
 
 .mobile-cta {
@@ -453,9 +453,10 @@ ol {
   width: 100%;
 }
 
-/* ========== 1. ACCUEIL / HERO ========== */
+/* ========== ACCUEIL (INDEX.HTML) ========== */
 .hero {
-  padding: calc(var(--nav-h) + 3.5rem) 0 4.5rem;
+  padding: calc(var(--nav-h) + 3.5rem) 0 4rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .hero-grid {
@@ -470,13 +471,14 @@ ol {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
 }
 
 .stamp-tag {
   display: inline-block;
   padding: 0.28rem 0.7rem;
-  border: 2px solid var(--black);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -488,7 +490,8 @@ ol {
   align-items: center;
   gap: 0.45rem;
   padding: 0.28rem 0.75rem;
-  border: 2px solid var(--black);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -496,57 +499,65 @@ ol {
 }
 
 .open-status.is-open {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--mix-green);
+  color: var(--white);
+}
+
+.open-status.is-open .status-dot {
+  background: var(--mix-green);
 }
 
 .open-status.is-closed {
-  background: var(--black);
+  border-color: var(--red);
   color: var(--white);
+}
+
+.open-status.is-closed .status-dot {
+  background: var(--red);
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--text-muted);
 }
 
 .hero h1 {
-  font-family: 'Archivo Black', var(--font-display);
-  font-size: clamp(2.4rem, 5.4vw, 4rem);
+  font-family: var(--font-hero);
+  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
   font-weight: 400;
-  line-height: 1.0;
+  line-height: 1.02;
   letter-spacing: -0.02em;
-  margin-bottom: 1.35rem;
-  color: var(--black);
+  margin-bottom: 1.25rem;
+  color: var(--white);
 }
 
 .hero-desc {
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   max-width: 48ch;
   margin-bottom: 2rem;
-  color: var(--black);
+  color: var(--text-muted);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .hero-meta {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 2px solid var(--black);
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
   font-size: 0.92rem;
 }
 
 .hero-meta dt {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -555,16 +566,17 @@ ol {
 }
 
 .hero-meta dd {
+  color: var(--text);
   font-weight: 500;
 }
 
-/* Cadre photo principal reprenant le "O" animé incliné à 15° */
+/* Cadre photo principal animé en permanence */
 .hero-visual {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 1.75rem;
+  padding: 1.5rem;
 }
 
 .hero-frame {
@@ -577,7 +589,7 @@ ol {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: 12px;
 }
 
 .hero-frame-inner {
@@ -585,8 +597,8 @@ ol {
   z-index: 1;
   width: 100%;
   height: 100%;
-  background: var(--beige);
-  border: 2px solid var(--black);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
   border-radius: 16px;
   display: flex;
   flex-direction: column;
@@ -595,6 +607,7 @@ ol {
   justify-content: center;
   padding: 1.25rem;
   text-align: center;
+  overflow: hidden;
 }
 
 .hero-frame-inner > * {
@@ -605,53 +618,158 @@ ol {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
-  color: var(--black);
+  color: var(--white);
 }
 
 .photo-note {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--red);
+  color: var(--text-muted);
 }
 
-.hero-stamp {
-  position: absolute;
-  bottom: 0.4rem;
-  right: 0.2rem;
-  border: 2.5px solid var(--red);
-  background: var(--white);
-  color: var(--red);
-  padding: 0.55rem 0.85rem;
-  text-align: center;
-  transform: rotate(6deg);
+/* Deux grandes entrées côte à côte (Repas / Jeux) */
+.entry-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.entry-card {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
-  z-index: 2;
+  justify-content: space-between;
+  gap: 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2.25rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.hero-stamp span {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+.entry-card:hover {
+  background: var(--surface-alt);
 }
 
-.hero-stamp strong {
+.entry-card-food {
+  border-top: 4px solid var(--red);
+}
+
+.entry-card-games {
+  border-top: 4px solid var(--mix-blue);
+}
+
+.entry-num {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.82rem;
   font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  display: block;
 }
 
-/* ========== CADRE PHOTO UNIQUE (PLATS & GALERIE) ========== */
+.entry-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 0.7rem;
+  color: var(--white);
+}
+
+.entry-card p {
+  color: var(--text-muted);
+  max-width: 44ch;
+}
+
+.entry-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.entry-meta {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Bloc horaires & bouton réserver sous la galerie */
+.home-bottom-bar {
+  margin-top: 3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.home-bottom-bar h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.home-bottom-bar p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+/* ========== CADRES PHOTO 4:3 (ROUGE FIXE, MÉLANGE AU SURVOL/FOCUS/TOUCHER) ========== */
+.photo-frame-outer {
+  padding: 6px;
+  background: var(--red);
+  border-radius: 16px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.menu-row:hover .photo-frame-outer,
+.menu-row:focus-within .photo-frame-outer,
+.gallery-card:hover .photo-frame-outer,
+.gallery-card:focus-visible .photo-frame-outer,
+.photo-frame-outer.is-touched {
+  background: linear-gradient(
+    125deg,
+    var(--red) 0%,
+    var(--red) 28%,
+    var(--mix-blue) 46%,
+    var(--white) 52%,
+    var(--mix-green) 64%,
+    var(--red) 82%,
+    var(--red) 100%
+  );
+  background-size: 340% 340%;
+  animation: obelixFluid 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-row:hover .photo-frame-outer,
+  .menu-row:focus-within .photo-frame-outer,
+  .gallery-card:hover .photo-frame-outer,
+  .gallery-card:focus-visible .photo-frame-outer,
+  .photo-frame-outer.is-touched {
+    animation: none;
+    background: var(--red);
+  }
+}
+
 .photo-frame {
   position: relative;
   aspect-ratio: 4 / 3;
   width: 100%;
   background: var(--placeholder-gray);
-  border: 6px solid var(--white);
-  box-shadow: 0 0 0 1.5px var(--black);
+  border: 5px solid var(--white);
+  border-radius: 11px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -670,13 +788,12 @@ ol {
 
 .photo-placeholder-text {
   font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--black);
+  font-weight: 700;
+  color: var(--placeholder-text);
   line-height: 1.3;
   padding-right: 0.6rem;
 }
 
-/* Petit carré incliné du logo en rouge dans un coin */
 .frame-logo-corner {
   position: absolute;
   top: 7px;
@@ -699,7 +816,7 @@ ol {
   transform: rotate(1.3deg);
 }
 
-/* ========== 2. LA CARTE (CADRE 4:3 À GAUCHE + LIGNES) ========== */
+/* ========== PAGE FAST-FOOD ========== */
 .menu-controls {
   display: flex;
   flex-wrap: wrap;
@@ -707,28 +824,27 @@ ol {
   align-items: center;
   gap: 1rem 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 2px solid var(--black);
+  border-bottom: 1px solid var(--border);
 }
 
 .menu-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
 .menu-tab {
   padding: 0.5rem 1rem;
   font-weight: 700;
   font-size: 0.9rem;
-  border: 2px solid var(--black);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: var(--white);
-  color: var(--black);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .menu-tab:hover {
-  background: var(--black);
-  color: var(--white);
+  border-color: var(--white);
 }
 
 .menu-tab.active {
@@ -770,7 +886,7 @@ ol {
   align-items: center;
   gap: 1.5rem;
   padding: 1.35rem 0;
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border);
 }
 
 .menu-row.hidden {
@@ -796,11 +912,11 @@ ol {
 }
 
 .menu-cat-label {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.65;
+  color: var(--text-muted);
 }
 
 .menu-tag {
@@ -810,17 +926,17 @@ ol {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border: 1.5px solid var(--black);
+  border: 1px solid var(--mix-green);
+  color: var(--white);
 }
 
 .menu-tag-spicy {
   border-color: var(--red);
-  color: var(--red);
 }
 
 .menu-row-desc {
   font-size: 0.95rem;
-  opacity: 0.85;
+  color: var(--text-muted);
 }
 
 .menu-row-price {
@@ -834,20 +950,21 @@ ol {
 .menu-empty {
   padding: 2rem 0;
   font-weight: 600;
+  color: var(--text-muted);
 }
 
-/* ========== 3. FORMULES REPAS + JEU ========== */
+/* Formules repas + jeu */
 .formules-list {
-  border-top: 2px solid var(--black);
+  border-top: 1px solid var(--border-strong);
 }
 
 .formule-row {
   display: grid;
-  grid-template-columns: 64px 1.4fr 1.4fr auto auto;
+  grid-template-columns: 64px 1.3fr 1.5fr auto auto;
   align-items: center;
   gap: 1.5rem;
   padding: 1.6rem 0;
-  border-bottom: 2px solid var(--black);
+  border-bottom: 1px solid var(--border);
 }
 
 .formule-num {
@@ -866,11 +983,11 @@ ol {
 }
 
 .formule-title p {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  opacity: 0.7;
+  color: var(--text-muted);
 }
 
 .formule-items {
@@ -878,6 +995,7 @@ ol {
   flex-direction: column;
   gap: 0.2rem;
   font-size: 0.95rem;
+  color: var(--text-muted);
 }
 
 .formule-price {
@@ -888,83 +1006,31 @@ ol {
   white-space: nowrap;
 }
 
-/* ========== TRANSITION TICKET DÉCHIRÉ ========== */
-.zone-divider {
-  background: var(--black);
-  color: var(--beige);
-  border-top: 3px dashed var(--red);
-  border-bottom: 1px dashed var(--border-light);
-  padding: 0.85rem 0;
-}
-
-.zone-divider-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.ticket-cut-code {
-  color: var(--red);
-}
-
-/* ==========================================================================
-   ZONE 2 : GAMING ET FUN (Grand bloc noir #141414)
-   ========================================================================== */
-.zone-gaming {
-  background: var(--black);
-  color: var(--white);
-  border-bottom: 2px solid var(--black);
-}
-
-.gaming-block {
-  padding: 5rem 0;
-}
-
-.gaming-rule {
-  border: none;
-  border-top: 1px dashed var(--border-light);
-}
-
+/* ========== PAGE JEUX ========== */
 .gaming-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
   gap: 2rem;
-  margin-bottom: 2.75rem;
+  margin-bottom: 2.5rem;
 }
 
-.gaming-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.45rem, 5.6vw, 4rem);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  margin-bottom: 0.85rem;
-  color: var(--white);
-}
-
-/* Compteur interactif façon tableau de score */
 .arcade-counter-box {
-  border: 2px solid var(--red);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--mix-green);
   padding: 1.1rem 1.35rem;
-  background: var(--black);
   min-width: 260px;
 }
 
 .counter-label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: var(--beige);
+  color: var(--text-muted);
   margin-bottom: 0.4rem;
 }
 
@@ -978,7 +1044,7 @@ ol {
 
 .counter-value {
   font-family: var(--font-display);
-  font-size: 2.5rem;
+  font-size: 2.4rem;
   font-weight: 800;
   line-height: 1;
   color: var(--white);
@@ -988,16 +1054,14 @@ ol {
 .counter-hint {
   display: block;
   font-size: 0.78rem;
-  color: var(--beige);
-  opacity: 0.78;
+  color: var(--text-muted);
 }
 
-/* Tableau des attractions */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
-  border-top: 2px solid var(--white);
-  border-bottom: 2px solid var(--white);
+  background: var(--surface);
+  border: 1px solid var(--border);
   margin-bottom: 3rem;
 }
 
@@ -1009,21 +1073,21 @@ ol {
 }
 
 .attractions-table th {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   padding: 1rem;
-  border-bottom: 2px solid var(--white);
-  color: var(--beige);
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  background: var(--surface-alt);
 }
 
 .attractions-table td {
-  padding: 1.15rem 1rem;
-  border-bottom: 1px dashed var(--border-light);
+  padding: 1.1rem 1rem;
+  border-bottom: 1px dashed var(--border);
   vertical-align: middle;
   font-size: 0.96rem;
-  transition: background-color 0.12s ease;
 }
 
 .attractions-table tbody tr {
@@ -1031,11 +1095,9 @@ ol {
   transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
-/* Surbrillance au survol ou sélection */
-.attractions-table tbody tr:hover,
-.attractions-table tbody tr.is-highlighted {
-  background: rgba(215, 38, 30, 0.16);
-  border-left-color: var(--red);
+.attractions-table tbody tr:hover {
+  background: var(--surface-alt);
+  border-left-color: var(--mix-blue);
 }
 
 .attractions-table tr:last-child td {
@@ -1050,41 +1112,39 @@ ol {
   font-family: var(--font-display);
   font-weight: 800;
   color: var(--red);
-  margin-right: 0.55rem;
+  margin-right: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
 
 .attraction-name {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 700;
-  display: inline;
 }
 
 .attraction-sub {
   display: block;
   font-size: 0.85rem;
-  color: var(--beige);
-  opacity: 0.85;
+  color: var(--text-muted);
   margin-top: 0.15rem;
 }
 
 .tbc-note {
   font-size: 0.82rem;
-  color: var(--beige);
-  opacity: 0.85;
+  color: var(--text-muted);
 }
 
 .attractions-subgrid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
-  gap: 3rem;
+  gap: 2.5rem;
   align-items: start;
 }
 
 .arcade-ticket {
-  border: 2px solid var(--white);
-  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 1.6rem;
 }
 
 .ticket-header {
@@ -1118,7 +1178,7 @@ ol {
 }
 
 .tarif-lines {
-  border-top: 1px dashed var(--border-light);
+  border-top: 1px dashed var(--border);
 }
 
 .tarif-lines div {
@@ -1127,7 +1187,7 @@ ol {
   align-items: baseline;
   gap: 1rem;
   padding: 0.85rem 0;
-  border-bottom: 1px dashed var(--border-light);
+  border-bottom: 1px dashed var(--border);
 }
 
 .tarif-lines div:last-child {
@@ -1136,55 +1196,168 @@ ol {
 
 .tarif-lines dt {
   font-size: 0.95rem;
+  color: var(--text-muted);
 }
 
 .tarif-lines dd {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.15rem;
-  color: var(--beige);
+  font-size: 1.12rem;
+  color: var(--white);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+.games-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.6rem;
+}
+
 .games-group {
-  margin-bottom: 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 .games-platform {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mix-green);
+  margin-bottom: 0.25rem;
+}
+
+.games-inline {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.ambiance-note {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* Tournois & Classement */
+.events-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.event-list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.event-date {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  padding: 0.55rem 0.4rem;
+  text-align: center;
+}
+
+.event-date .day {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.event-date .month {
+  display: block;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--red);
-  margin-bottom: 0.3rem;
+  margin-top: 0.2rem;
 }
 
-.games-inline {
-  font-size: 0.96rem;
-  color: var(--white);
+.event-body h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
 }
 
-.ambiance-note {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--border-light);
-  color: var(--beige);
-  font-size: 0.94rem;
+.event-body p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
 }
 
-/* ========== 5. RÉSERVATION (DANS ZONE JEUX) ========== */
+.ranking-box {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 1.6rem;
+}
+
+.ranking-note {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.ranking-list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.rank-item {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.rank-item:last-child {
+  border-bottom: none;
+}
+
+.rank-pos {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-name {
+  font-weight: 600;
+}
+
+.rank-pts {
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+
+/* ========== PAGE RÉSERVATION ========== */
 .resa-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 3rem;
+  gap: 2.5rem;
   align-items: start;
 }
 
 .resa-form {
-  background: var(--white);
-  color: var(--black);
-  border: 3px solid var(--red);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
   padding: 2rem;
 }
 
@@ -1194,10 +1367,11 @@ ol {
 
 .form-group label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
   margin-bottom: 0.4rem;
 }
 
@@ -1205,10 +1379,10 @@ ol {
 .form-group select {
   width: 100%;
   padding: 0.8rem 0.9rem;
-  background: var(--white);
-  border: 2px solid var(--black);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  color: var(--black);
+  color: var(--white);
   font-size: 0.96rem;
   font-family: inherit;
 }
@@ -1236,23 +1410,17 @@ ol {
   gap: 1rem;
 }
 
-.resa-form .btn-primary:hover {
-  background: var(--black);
-  border-color: var(--black);
-  color: var(--white);
-}
-
 .resa-info {
-  border-top: 2px solid var(--white);
-  padding-top: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
 }
 
 .resa-info h3 {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 800;
   margin-bottom: 1rem;
-  color: var(--beige);
 }
 
 .bullet-lines {
@@ -1261,9 +1429,10 @@ ol {
 
 .bullet-lines li {
   padding: 0.6rem 0 0.6rem 1.25rem;
-  border-bottom: 1px dashed var(--border-light);
+  border-bottom: 1px dashed var(--border);
   position: relative;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
+  color: var(--text-muted);
 }
 
 .bullet-lines li::before {
@@ -1280,9 +1449,8 @@ ol {
   display: none;
   margin-top: 1.25rem;
   padding: 1.5rem;
-  border: 2px solid var(--red);
-  background: var(--beige);
-  color: var(--black);
+  border: 1px solid var(--mix-green);
+  background: var(--bg);
 }
 
 .success-msg.show {
@@ -1293,134 +1461,17 @@ ol {
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 800;
-  color: var(--red);
+  color: var(--mix-green);
   margin-bottom: 0.4rem;
 }
 
 .success-msg p {
   margin-bottom: 1rem;
   font-size: 0.95rem;
+  color: var(--text-muted);
 }
 
-.success-msg .btn-secondary {
-  border-color: var(--black);
-  color: var(--black);
-}
-
-.success-msg .btn-secondary:hover {
-  background: var(--black);
-  color: var(--white);
-}
-
-/* ========== 6. TOURNOIS ET SOIRÉES (DANS ZONE JEUX) ========== */
-.events-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 3rem;
-  align-items: start;
-}
-
-.event-list {
-  border-top: 2px solid var(--white);
-}
-
-.event-row {
-  display: grid;
-  grid-template-columns: 84px 1fr auto;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 1.35rem 0;
-  border-bottom: 1px dashed var(--border-light);
-}
-
-.event-date {
-  border: 2px solid var(--white);
-  padding: 0.55rem 0.4rem;
-  text-align: center;
-  background: var(--black);
-}
-
-.event-date .day {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--white);
-}
-
-.event-date .month {
-  display: block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--red);
-  margin-top: 0.2rem;
-}
-
-.event-body h4 {
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-weight: 800;
-  margin-bottom: 0.25rem;
-}
-
-.event-body p {
-  font-size: 0.92rem;
-  color: var(--beige);
-}
-
-.ranking-box {
-  border: 2px solid var(--white);
-  background: var(--black);
-  padding: 1.6rem;
-}
-
-.ranking-note {
-  font-size: 0.85rem;
-  color: var(--beige);
-  opacity: 0.85;
-  margin-bottom: 1.15rem;
-}
-
-.ranking-list {
-  border-top: 2px solid var(--white);
-}
-
-.rank-item {
-  display: grid;
-  grid-template-columns: 38px 1fr auto;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px dashed var(--border-light);
-}
-
-.rank-item:last-child {
-  border-bottom: none;
-}
-
-.rank-pos {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.05rem;
-  color: var(--red);
-  font-variant-numeric: tabular-nums;
-}
-
-.rank-name {
-  font-weight: 600;
-}
-
-.rank-pts {
-  font-weight: 700;
-  color: var(--beige);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.92rem;
-}
-
-/* ========== 7. PHOTOS (MÊME CADRE 4:3 UNIQUE) ========== */
+/* ========== GALERIE PHOTOS & LIGHTBOX ========== */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1454,17 +1505,16 @@ ol {
 }
 
 .gallery-action {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.75;
+  color: var(--text-muted);
 }
 
-/* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(20, 20, 20, 0.88);
+  background: rgba(14, 16, 20, 0.92);
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -1481,9 +1531,9 @@ ol {
 }
 
 .lightbox-dialog {
-  background: var(--white);
-  border: 2px solid var(--black);
-  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
   width: min(640px, 100%);
   padding: 1.5rem;
   position: relative;
@@ -1495,9 +1545,9 @@ ol {
   right: 0.75rem;
   width: 36px;
   height: 36px;
-  border: 2px solid var(--black);
-  background: var(--white);
-  color: var(--black);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--white);
   font-size: 1.35rem;
   line-height: 1;
   display: flex;
@@ -1509,14 +1559,13 @@ ol {
 .lightbox-close:hover {
   background: var(--red);
   border-color: var(--red);
-  color: var(--white);
 }
 
 .lightbox-frame {
   aspect-ratio: 4 / 3;
   background: var(--placeholder-gray);
-  border: 6px solid var(--white);
-  box-shadow: 0 0 0 1.5px var(--black);
+  border: 5px solid var(--white);
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -1538,22 +1587,30 @@ ol {
 .lightbox-frame span {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  color: var(--placeholder-text);
 }
 
 .lightbox-caption {
   font-size: 0.92rem;
   font-weight: 600;
+  color: var(--text);
 }
 
-/* ========== 8. INFOS PRATIQUES & SERVICES ========== */
+/* ========== PAGE INFOS & SERVICES ========== */
 .infos-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  gap: 3rem;
-  margin-bottom: 4rem;
+  gap: 2.5rem;
 }
 
+.info-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+}
+
+.info-block h2,
 .info-block h3 {
   font-family: var(--font-display);
   font-size: 1.35rem;
@@ -1566,11 +1623,15 @@ ol {
   margin-bottom: 0.35rem;
 }
 
+.info-muted {
+  color: var(--text-muted);
+}
+
 .map-placeholder {
   margin-top: 1.25rem;
   height: 220px;
-  background: var(--beige);
-  border: 2px dashed var(--black);
+  background: var(--bg);
+  border: 1px dashed var(--border-strong);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1588,11 +1649,11 @@ ol {
 
 .map-sub {
   font-size: 0.88rem;
-  opacity: 0.78;
+  color: var(--text-muted);
 }
 
 .hours-list {
-  border-top: 2px solid var(--black);
+  border-top: 1px solid var(--border-strong);
   margin-bottom: 1.5rem;
 }
 
@@ -1601,10 +1662,11 @@ ol {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border);
 }
 
 .hours-list dt {
+  color: var(--text-muted);
   font-weight: 600;
 }
 
@@ -1632,7 +1694,8 @@ ol {
 
 .social-link {
   padding: 0.45rem 0.9rem;
-  border: 2px solid var(--black);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -1640,23 +1703,10 @@ ol {
 .social-link:hover {
   background: var(--red);
   border-color: var(--red);
-  color: var(--white);
-}
-
-.extras-section {
-  border-top: 2px solid var(--black);
-  padding-top: 3rem;
-}
-
-.extras-section h3 {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  margin-bottom: 1.25rem;
 }
 
 .extras-list {
-  border-top: 1px solid var(--border-dark);
+  border-top: 1px solid var(--border-strong);
 }
 
 .extra-row {
@@ -1664,27 +1714,27 @@ ol {
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 1.5rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--border-dark);
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.extra-text h4 {
+.extra-text h3 {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.18rem;
   font-weight: 800;
   margin-bottom: 0.2rem;
 }
 
 .extra-text p {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   max-width: 64ch;
-  opacity: 0.85;
+  color: var(--text-muted);
 }
 
 /* ========== FOOTER ========== */
 .footer {
-  background: var(--black);
-  color: var(--white);
+  background: var(--bg);
+  border-top: 1px solid var(--border);
   padding: 3.5rem 0 2rem;
 }
 
@@ -1696,23 +1746,22 @@ ol {
 }
 
 .footer-logo {
-  color: var(--white);
   margin-bottom: 0.9rem;
 }
 
 .footer-tagline {
   font-size: 0.92rem;
-  color: var(--beige);
+  color: var(--text-muted);
   max-width: 32ch;
 }
 
 .footer h4 {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--beige);
+  color: var(--text-muted);
   margin-bottom: 0.85rem;
 }
 
@@ -1721,7 +1770,7 @@ ol {
   display: block;
   font-size: 0.9rem;
   margin-bottom: 0.4rem;
-  color: var(--white);
+  color: var(--text);
 }
 
 .footer a:not(.logo):hover {
@@ -1729,21 +1778,21 @@ ol {
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid var(--border);
   padding-top: 1.25rem;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
   font-size: 0.85rem;
-  color: var(--beige);
+  color: var(--text-muted);
 }
 
-/* ========== MODAL ========== */
+/* ========== MODALE ========== */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(20, 20, 20, 0.8);
+  background: rgba(14, 16, 20, 0.88);
   z-index: 1500;
   display: flex;
   align-items: center;
@@ -1760,9 +1809,9 @@ ol {
 }
 
 .modal {
-  background: var(--white);
-  color: var(--black);
-  border: 2px solid var(--black);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
   width: min(480px, 100%);
   padding: 2rem;
   position: relative;
@@ -1786,17 +1835,18 @@ ol {
 
 .modal p {
   font-size: 0.95rem;
+  color: var(--text-muted);
   margin-bottom: 1.15rem;
 }
 
 .modal-list {
   margin: 0.75rem 0 1.5rem;
-  border-top: 1px solid var(--border-dark);
+  border-top: 1px solid var(--border);
 }
 
 .modal-list li {
   padding: 0.55rem 0;
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border);
   font-size: 0.93rem;
 }
 
@@ -1806,9 +1856,9 @@ ol {
   right: 0.9rem;
   width: 34px;
   height: 34px;
-  border: 2px solid var(--black);
-  background: var(--white);
-  color: var(--black);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--white);
   font-size: 1.3rem;
   line-height: 1;
   display: flex;
@@ -1819,7 +1869,6 @@ ol {
 .modal-close:hover {
   background: var(--red);
   border-color: var(--red);
-  color: var(--white);
 }
 
 /* ========== RESPONSIVE ========== */
@@ -1833,6 +1882,7 @@ ol {
   }
 
   .hero-grid,
+  .entry-split,
   .attractions-subgrid,
   .resa-grid,
   .events-grid,
@@ -1870,9 +1920,8 @@ ol {
 }
 
 @media (max-width: 640px) {
-  .section,
-  .gaming-block {
-    padding: 3.75rem 0;
+  .section {
+    padding: 3.25rem 0;
   }
 
   .hero-meta,
@@ -1881,13 +1930,12 @@ ol {
     grid-template-columns: 1fr;
   }
 
-  /* Sur mobile, la photo du plat passe au-dessus du texte */
   .menu-row {
     grid-template-columns: 1fr;
     gap: 0.9rem;
   }
 
-  .menu-row .photo-frame {
+  .menu-row .photo-frame-outer {
     max-width: 280px;
   }
 

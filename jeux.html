@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBÉLIX — Attractions, Tarifs &amp; Tournois</title>
+  <meta name="description"
+    content="Salle de jeux OBÉLIX à Lomé : baby-foot, air hockey, PlayStation 5, Xbox Series X, PS4, PS3, tournois et classement du mois." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/ambiance.css" />
+</head>
+
+<body data-theme="jeux">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="gaming-head" style="margin-bottom:0;">
+          <div>
+            <span class="section-kicker">Salle d’attractions · Deux Lions, Lomé</span>
+            <h1 class="section-title">Place au jeu.</h1>
+            <p class="section-sub">
+              Baby-foot, air hockey et consoles PlayStation et Xbox. Choisissez votre attraction pour lancer une partie
+              entre amis.
+            </p>
+          </div>
+
+          <div class="arcade-counter-box">
+            <span class="counter-label">Défis lancés aujourd’hui</span>
+            <div class="counter-row">
+              <span class="counter-value" id="defiCounter">24</span>
+              <button type="button" class="btn btn-primary btn-press" id="defiBtn">+1 défi</button>
+            </div>
+            <span class="counter-hint">Cliquez pour ajouter votre partie</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ATTRACTIONS & TARIFS ========== -->
+    <section class="section" id="attractions">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 — Tables &amp; postes</span>
+          <h2 class="section-title">Les attractions</h2>
+          <p class="section-sub">Tarifs et capacités de la salle. Cliquez sur Réserver pour pré-remplir votre créneau.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="attractions-table">
+            <thead>
+              <tr>
+                <th scope="col">N° / Attraction</th>
+                <th scope="col">Tables ou postes</th>
+                <th scope="col">Joueurs</th>
+                <th scope="col">Tarif</th>
+                <th scope="col" class="col-action">Réservation</th>
+              </tr>
+            </thead>
+            <tbody id="attractionsBody">
+              <!-- Injecté par js/main.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="attractions-subgrid">
+          <div class="arcade-ticket">
+            <div class="ticket-header">
+              <h3>Tarifs consoles à l’heure</h3>
+              <span class="red-stamp">TARIFS SALLE</span>
+            </div>
+            <dl class="tarif-lines" id="consoleRatesList">
+              <!-- Injecté par js/main.js -->
+            </dl>
+          </div>
+
+          <div class="games-box">
+            <h3>Jeux disponibles sur console</h3>
+            <div class="games-group">
+              <p class="games-platform">PlayStation (PS5 / PS4)</p>
+              <p class="games-inline">
+                FC 25 · Call of Duty · Fortnite · Spider-Man 2 · God of War Ragnarök · Tekken 8 · Rocket League · NBA 2K
+              </p>
+            </div>
+            <div class="games-group">
+              <p class="games-platform">Xbox</p>
+              <p class="games-inline">
+                Halo Infinite · Forza Horizon · Minecraft · Sea of Thieves · Gears · Catalogue Game Pass inclus
+              </p>
+            </div>
+            <p class="ambiance-note">
+              Salle climatisée, grand écran pour les matchs, boissons et plats servis directement à votre table ou à
+              votre poste.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TOURNOIS & CLASSEMENT ========== -->
+    <section class="section" id="evenements">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 — Tableau des tournois</span>
+          <h2 class="section-title">Tournois et soirées</h2>
+          <p class="section-sub">Tournois de baby-foot, d’air hockey et de consoles. Inscription en un clic.</p>
+        </div>
+
+        <div class="events-grid">
+          <div class="event-list" id="eventList">
+            <!-- Injecté par js/main.js -->
+          </div>
+
+          <aside class="ranking-box">
+            <div class="ticket-header">
+              <h3>Classement du mois</h3>
+              <span class="red-stamp">TOP 5</span>
+            </div>
+            <p class="ranking-note">Points cumulés sur les tournois du vendredi et du samedi.</p>
+            <ol class="ranking-list" id="rankingList">
+              <!-- Injecté par js/main.js -->
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

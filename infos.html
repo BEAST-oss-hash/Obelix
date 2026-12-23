@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBÉLIX — Infos pratiques, Fidélité &amp; Groupes</title>
+  <meta name="description"
+    content="Adresse, plan d'accès, horaires, téléphone (90 55 63 22), carte de fidélité, anniversaires et privatisation chez OBÉLIX à Lomé." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/ambiance.css" />
+</head>
+
+<body data-theme="home">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Venir chez nous</span>
+        <h1 class="section-title">Infos pratiques</h1>
+        <p class="section-sub">Adresse à Deux Lions, horaires, téléphone et services pour vos événements.</p>
+      </div>
+    </section>
+
+    <!-- ========== ADRESSE, PLAN, HORAIRES & CONTACT ========== -->
+    <section class="section" id="infos">
+      <div class="container">
+        <div class="infos-grid">
+          <div class="info-block">
+            <h2>Adresse et accès</h2>
+            <p class="info-lead"><strong>OBÉLIX</strong> — Quartier Deux Lions, Lomé</p>
+            <p class="info-muted">Stationnement possible à proximité immédiate.</p>
+            <div class="map-placeholder" role="region" aria-label="Emplacement du plan d'accès">
+              <span class="map-title">Plan d’accès</span>
+              <span class="map-sub">Case prévue pour intégrer la carte (Google Maps ou OpenStreetMap)</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h2>Horaires et téléphone</h2>
+            <dl class="hours-list">
+              <div>
+                <dt>Lundi – Jeudi</dt>
+                <dd>12h00 – 23h00</dd>
+              </div>
+              <div>
+                <dt>Vendredi – Samedi</dt>
+                <dd>12h00 – 01h00</dd>
+              </div>
+              <div>
+                <dt>Dimanche</dt>
+                <dd>14h00 – 22h00</dd>
+              </div>
+            </dl>
+
+            <div class="contact-block">
+              <p><strong>Téléphone :</strong> <a href="tel:+22890556322">90 55 63 22</a></p>
+              <p><strong>E-mail :</strong> <a href="mailto:contact@obelix-lome.tg">contact@obelix-lome.tg</a></p>
+            </div>
+
+            <div class="socials">
+              <a href="#" class="social-link"
+                onclick="alert('Lien Instagram à ajouter');return false;">Instagram</a>
+              <a href="#" class="social-link"
+                onclick="alert('Lien TikTok à ajouter');return false;">TikTok</a>
+              <a href="#" class="social-link"
+                onclick="alert('Lien WhatsApp à ajouter');return false;">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FIDÉLITÉ, ANNIVERSAIRES & PRIVATISATION ========== -->
+    <section class="section" id="extras">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Services &amp; groupes</span>
+          <h2 class="section-title">Fidélité, anniversaires &amp; privatisation</h2>
+        </div>
+
+        <div class="extras-list">
+          <div class="extra-row">
+            <div class="extra-text">
+              <h3>Carte de fidélité</h3>
+              <p>1 point par tranche de 500 FCFA dépensés. 50 points = 1 heure de jeu offerte. 100 points = une formule
+                repas + jeu offerte.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-press btn-sm"
+              onclick="openModal('fidelity')">Détails</button>
+          </div>
+
+          <div class="extra-row">
+            <div class="extra-text">
+              <h3>Commande à emporter</h3>
+              <p>Passez commande au comptoir ou par téléphone au 90 55 63 22, votre repas est prêt en 15 minutes.</p>
+            </div>
+            <button type="button" class="btn btn-outline-red btn-press btn-sm"
+              onclick="openModal('order')">Commander</button>
+          </div>
+
+          <div class="extra-row">
+            <div class="extra-text">
+              <h3>Anniversaires</h3>
+              <p>Tables réservées, repas pour le groupe, gâteau et accès aux jeux. Devis simple selon le nombre
+                d’invités.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-press btn-sm" onclick="openModal('birthday')">Demander un
+              devis</button>
+          </div>
+
+          <div class="extra-row">
+            <div class="extra-text">
+              <h3>Privatisation</h3>
+              <p>Sortie entre collègues, pot d’équipe ou fête privée : réservez une partie ou toute la salle pour votre
+                événement.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-press btn-sm" onclick="openModal('private')">Nous
+              contacter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBÉLIX — Fast-Food &amp; Formules Repas + Jeu</title>
+  <meta name="description"
+    content="La carte OBÉLIX à Lomé (Deux Lions) : burgers, tacos, boissons, desserts et formules repas + jeu." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/ambiance.css" />
+</head>
+
+<body data-theme="fast-food">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Restauration · Deux Lions, Lomé</span>
+        <h1 class="section-title">La carte &amp; les formules</h1>
+        <p class="section-sub">
+          Burgers, tacos, boissons fraîches et desserts préparés sur place, à déguster en salle ou à emporter.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== LA CARTE ========== -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 — Au menu</span>
+          <h2 class="section-title">La carte</h2>
+          <p class="section-sub">Choisissez une catégorie ou filtrez selon vos envies.</p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="menu-tabs" role="tablist" aria-label="Catégories de la carte">
+            <button class="menu-tab active" data-cat="all" role="tab" aria-selected="true">Tout</button>
+            <button class="menu-tab" data-cat="burgers" role="tab" aria-selected="false">Burgers</button>
+            <button class="menu-tab" data-cat="tacos" role="tab" aria-selected="false">Tacos</button>
+            <button class="menu-tab" data-cat="boissons" role="tab" aria-selected="false">Boissons</button>
+            <button class="menu-tab" data-cat="desserts" role="tab" aria-selected="false">Desserts</button>
+          </div>
+
+          <div class="menu-filters">
+            <label class="filter-check">
+              <input type="checkbox" id="filterVeg" />
+              <span>Végétarien</span>
+            </label>
+            <label class="filter-check">
+              <input type="checkbox" id="filterSpicy" />
+              <span>Épicé</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="menu-list" id="menuList" aria-live="polite">
+          <!-- Injecté par js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FORMULES REPAS + JEU ========== -->
+    <section class="section" id="formules">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 — Tickets combinés</span>
+          <h2 class="section-title">Formules repas + jeu</h2>
+          <p class="section-sub">
+            Un repas complet et du temps de jeu sur console ou sur les tables, à tarif simple.
+          </p>
+        </div>
+
+        <div class="formules-list" id="formulesList">
+          <!-- Injecté par js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COMMANDE À EMPORTER ========== -->
+    <section class="section" id="emporter">
+      <div class="container">
+        <div class="surface-panel">
+          <div class="extra-row" style="border-bottom:none;padding:0;">
+            <div class="extra-text">
+              <span class="section-kicker">03 — À emporter</span>
+              <h3>Commande à emporter</h3>
+              <p>Passez commande au comptoir ou par téléphone au <strong>90 55 63 22</strong>, votre repas est prêt en
+                15 minutes.</p>
+            </div>
+            <button type="button" class="btn btn-outline-red btn-press" onclick="openModal('order')">Commander</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

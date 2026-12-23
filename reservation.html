@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBÉLIX — Réservation de table ou console</title>
+  <meta name="description"
+    content="Réservez votre table de baby-foot, d'air hockey ou votre console PlayStation / Xbox chez OBÉLIX à Lomé (Deux Lions)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/ambiance.css" />
+</head>
+
+<body data-theme="home">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Deux Lions · Lomé</span>
+        <h1 class="section-title">Réservation</h1>
+        <p class="section-sub">
+          Choisissez votre attraction ou console, votre créneau et le nombre de joueurs.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="reservation">
+      <div class="container">
+        <div class="resa-grid">
+          <form class="resa-form" id="resaForm" novalidate>
+            <div class="form-group">
+              <label for="console">Attraction ou console *</label>
+              <select id="console" name="console" required>
+                <option value="">— Choisir —</option>
+                <option value="babyfoot">Baby-foot</option>
+                <option value="airhockey">Air hockey</option>
+                <option value="ps5">PlayStation 5</option>
+                <option value="ps5pro">PlayStation 5 Pro</option>
+                <option value="xbox">Xbox Series X</option>
+                <option value="ps4">PS4 / PS4 Pro</option>
+                <option value="ps3">PS3</option>
+              </select>
+              <span class="error">Merci de choisir une attraction ou une console.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Date *</label>
+                <input type="date" id="date" name="date" required />
+                <span class="error">Merci d’indiquer une date.</span>
+              </div>
+              <div class="form-group">
+                <label for="creneau">Créneau *</label>
+                <select id="creneau" name="creneau" required>
+                  <option value="">— Choisir —</option>
+                  <option value="12-14">12h – 14h</option>
+                  <option value="14-16">14h – 16h</option>
+                  <option value="16-18">16h – 18h</option>
+                  <option value="18-20">18h – 20h</option>
+                  <option value="20-22">20h – 22h</option>
+                  <option value="22-00">22h – 00h</option>
+                </select>
+                <span class="error">Merci de choisir un créneau.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="joueurs">Nombre de joueurs *</label>
+              <select id="joueurs" name="joueurs" required>
+                <option value="">— Choisir —</option>
+                <option value="1">1 joueur</option>
+                <option value="2">2 joueurs</option>
+                <option value="3">3 joueurs</option>
+                <option value="4">4 joueurs</option>
+              </select>
+              <span class="error">Merci d’indiquer le nombre de joueurs.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nom">Nom ou prénom *</label>
+                <input type="text" id="nom" name="nom" placeholder="Ex. Koffi" required minlength="2" />
+                <span class="error">Nom trop court (minimum 2 caractères).</span>
+              </div>
+              <div class="form-group">
+                <label for="tel">Téléphone *</label>
+                <input type="tel" id="tel" name="tel" placeholder="90 55 63 22" required pattern="[0-9\s\+\-\.]{8,}" />
+                <span class="error">Numéro invalide (minimum 8 chiffres).</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-press btn-full">Confirmer la réservation</button>
+
+            <div class="success-msg" id="resaSuccess" role="status" aria-live="polite">
+              <h4>Réservation enregistrée</h4>
+              <p>Nous vous attendons à Deux Lions. Un message de confirmation est simulé dans cette maquette.</p>
+              <button type="button" class="btn btn-secondary btn-press" id="resaResetBtn">Faire une autre
+                réservation</button>
+            </div>
+          </form>
+
+          <aside class="resa-info">
+            <h3>Bon à savoir</h3>
+            <ul class="bullet-lines">
+              <li>Réservation sans frais, règlement sur place à votre arrivée.</li>
+              <li>Arrivez 10 minutes avant l’heure pour vous installer tranquillement.</li>
+              <li>Annulation possible jusqu’à 2 heures avant le créneau choisi.</li>
+              <li>Les formules repas + jeu incluent le temps de partie indiqué.</li>
+              <li>Manettes supplémentaires et balles de baby-foot fournies au comptoir.</li>
+            </ul>
+            <a href="fast-food.html#formules" class="btn btn-secondary btn-press">Voir les formules repas + jeu</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
